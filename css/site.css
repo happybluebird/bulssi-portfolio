@@ -1790,3 +1790,11 @@ html.hdr-split .site-header {
 @media (max-width: 720px) {
   .motion-note { bottom: 12px; padding-left: 16px; font-size: 13px; }
 }
+
+/* ---------- 단일 페이지 (2026-12-05): 머리말 ABOUT · PROJECT · CONTACT 가 같은 페이지 구간으로 스크롤 ---------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-on) { scroll-behavior: auto; } }
+#projects, #contact { scroll-margin-top: 80px; }
+#history { scroll-margin-top: -40px; }   /* 위 여백 144px 중 일부를 건너뛰어 제목이 머리말 바로 아래에 오게 */
+/* 이력: 예전 자기소개 페이지의 학력 · 경력·교육 · 수상 · 활동 · 사용 툴 */
+.history .story { margin-top: 0; }

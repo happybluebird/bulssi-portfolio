@@ -111,7 +111,7 @@
       el('div', { class: 'about-ctas' }, [
         el('a', { class: 'pill-link', href: cta.charAt(0) === '#' ? cta : (safeUrl(cta) || '#projects') },
           [el('span', null, text(about.ctaLabel) || '프로젝트 살펴보기'), icon('down-right')]),
-        SITE.profile && el('a', { class: 'pill-link is-quiet', href: 'about.html' }, [el('span', null, '자기소개 · 이력'), icon('right')])
+        SITE.profile && el('a', { class: 'pill-link is-quiet', href: '#history' }, [el('span', null, '이력 보기'), icon('down-right')])
       ])
     ]);
     renderAboutImages(media, list(about.images).map(toImage).filter(Boolean), +about.interval);
@@ -1134,7 +1134,8 @@
   /* ---------- 자기소개 페이지 (about.html) ----------
      남색 판(이름 · 키워드 · 한 문장 · 사진 순환) → 소개 → 이력(학력 · 경력·교육 · 수상 · 활동) → 사용 툴 → 연락처
      이력은 site-content.js 의 profile 에 적힌 것만, 관련 프로젝트는 상세 페이지로 이어짐 */
-  function renderMe(root) {
+  // historyOnly: 첫 화면(단일 페이지)의 '이력' 구간 — 소개·연락처는 첫 화면에 따로 있으므로 이력 · 사용 툴만 그림
+  function renderMe(root, historyOnly) {
     var prof = SITE.profile || {};
     var about = SITE.about || {};
     var c = SITE.contact || {};
@@ -1179,7 +1180,7 @@
 
     var parts = [];
     var intro = paras(about.paragraphs);
-    if (intro.length) parts.push(section('intro', '소개', intro.map(function (t) { return el('p', null, t); })));
+    if (intro.length && !historyOnly) parts.push(section('intro', '소개', intro.map(function (t) { return el('p', null, t); })));
 
     // 한 이력 안의 근무 기간별 묶음: periods[{ date, length, blocks[{ label, points[문자열 | { text, sub[] }] }] }]
     function pointItem(pt) {
@@ -1226,6 +1227,11 @@
       return el('div', null, [el('dt', null, t.group), el('dd', null, paras(t.items).map(function (x) { return el('span', { class: 'me-chip' }, x); }))]);
     }))));
 
+    if (historyOnly) {
+      root.replaceChildren(el('div', { class: 'story me-story' }, parts));
+      return;
+    }
+
     if (email || links.length) parts.push(section('contact', '연락처', el('ul', { class: 'contact-list' }, [
       email && el('li', null, el('a', { href: 'mailto:' + email }, email)),
       links.map(function (l) { return el('li', null, el('a', { href: l.url, target: '_blank', rel: 'noopener' }, [l.label, icon('up-right')])); })
@@ -1268,6 +1274,8 @@
   mountMotionNote();
   var meRoot = document.querySelector('[data-me-root]');
   if (meRoot) renderMe(meRoot);
+  var historyRoot = document.querySelector('[data-history]');
+  if (historyRoot) renderMe(historyRoot, true);
   var aboutRoot = document.querySelector('[data-about]');
   var projectsRoot = document.querySelector('[data-projects-section]');
   var contactRoot = document.querySelector('[data-contact]');

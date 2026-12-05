@@ -177,9 +177,9 @@ window.BULSSI_SITE = {
       "desc": "매장, 웹 서비스, 이스포츠 대회, 블로그에서 객단가·참여율·조회수로 결과를 확인했습니다.",
       "layout": "featured",
       "ids": [
-        "outback",
         "space",
         "ocm",
+        "outback",
         "blog"
       ]
     },

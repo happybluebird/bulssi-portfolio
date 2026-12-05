@@ -1249,6 +1249,118 @@
     renderAboutImages(media, list(about.images).map(toImage).filter(Boolean), +about.interval);
   }
 
+  /* ---------- 첫 화면 '02 · PROFILE' (2026-12-05) ----------
+     숫자 3개 → 2022~2027 연표(진행 중인 일은 막대 끝에 불씨) → 수상 · 사용 툴
+     데이터: site-content.js 의 profile.stats · profile.timeline · profile.awards · profile.tools */
+  function renderProfile(root) {
+    var prof = SITE.profile || {};
+    var tl = prof.timeline || {};
+    var byId = {};
+    PROJECTS.forEach(function (p) { byId[p.id] = p; });
+
+    function ym(s) { var m = /^(\d{4})\.(\d{1,2})/.exec(text(s)); return m ? (+m[1]) * 12 + (+m[2] - 1) : null; }
+    var start = ym(tl.from), end = ym(tl.to), now = ym(tl.now);
+    var total = start != null && end != null ? end - start + 1 : 0;
+    function pct(v) { return Math.max(0, Math.min(100, (v - start) / total * 100)); }
+    function firstLink(ids) { var p = list(ids).map(function (id) { return byId[id]; }).filter(Boolean)[0]; return p ? detailHref(p.id) : null; }
+
+    // 숫자 3개
+    var stats = list(prof.stats).filter(function (s) { return s && text(s.value); });
+    var statsNode = stats.length > 0 && el('ul', { class: 'pf-stats' }, stats.map(function (s) {
+      return el('li', null, [
+        el('strong', { class: 'pf-stat-v' }, s.value),
+        el('span', { class: 'pf-stat-k' }, s.label),
+        text(s.note) && el('span', { class: 'pf-stat-n' }, s.note)
+      ]);
+    }));
+
+    // 연표
+    var tlNode = null;
+    if (total > 0) {
+      var years = [];
+      for (var y = Math.ceil(start / 12); y * 12 <= end; y++) years.push(y);
+      var awards = list(prof.awards).filter(function (a) { return a && ym(a.at) != null; });
+      var lastGroup = null, ri = 0;
+      var rows = list(tl.rows).filter(function (r) { return r && text(r.label) && list(r.spans).length; }).map(function (r) {
+        var href = firstLink(r.projects);
+        var newGroup = r.group !== lastGroup; lastGroup = r.group;
+        var i = ri++;
+        var bars = list(r.spans).map(function (s) {
+          var a = ym(s.from), b = s.ongoing ? now : ym(s.to);
+          if (a == null || b == null) return null;
+          var cls = 'pf-bar' + (s.ongoing ? ' is-ongoing' : '') + (s.planned ? ' is-planned' : '') + (s.yearOnly ? ' is-year' : '');
+          var when = text(s.from) + ' ~ ' + (s.ongoing ? '운영 중' : text(s.to)) + (s.yearOnly ? ' (연도만 확인)' : '') + (text(s.note) ? ' · ' + s.note : '');
+          return el('span', { class: cls, style: 'left:' + pct(a) + '%;width:' + (pct(b + 1) - pct(a)) + '%;--i:' + i, title: when }, [
+            el('span', { class: 'sr-only' }, when),
+            s.ongoing && el('span', { class: 'pf-ember', 'aria-hidden': 'true' })
+          ]);
+        }).filter(Boolean);
+        var label = [el('span', { class: 'pf-row-name' }, r.label), href && icon('right')];
+        return el('li', { class: 'pf-row' + (newGroup ? ' is-group-start' : '') }, [
+          el('p', { class: 'pf-group' }, newGroup ? text(r.group) : ''),
+          href ? el('a', { class: 'pf-label', href: href }, label) : el('span', { class: 'pf-label' }, label),
+          el('div', { class: 'pf-track' }, bars)
+        ]);
+      });
+      var axis = el('div', { class: 'pf-axis', 'aria-hidden': 'true' }, [
+        years.map(function (y) { return el('span', { class: 'pf-year', style: 'left:' + pct(y * 12) + '%' }, String(y)); }),
+        now != null && el('span', { class: 'pf-now-k', style: 'left:' + pct(now + 1) + '%' }, '지금')
+      ]);
+      var grid = el('div', { class: 'pf-grid', 'aria-hidden': 'true' }, [
+        years.map(function (y) { return el('span', { class: 'pf-gridline', style: 'left:' + pct(y * 12) + '%' }); }),
+        now != null && el('span', { class: 'pf-now', style: 'left:' + pct(now + 1) + '%' })
+      ]);
+      var marks = awards.length > 0 && el('li', { class: 'pf-row pf-row-awards is-group-start' }, [
+        el('p', { class: 'pf-group' }, '수상'),
+        el('span', { class: 'pf-label pf-label-muted' }, '번호는 아래 목록'),
+        el('div', { class: 'pf-track' }, awards.map(function (a, k) {
+          return el('span', { class: 'pf-mark', style: 'left:' + (pct(ym(a.at)) + pct(ym(a.at) + 1)) / 2 + '%;--k:' + k, title: text(a.date) + ' ' + text(a.title) }, String(k + 1));
+        }))
+      ]);
+      tlNode = el('div', { class: 'pf-timeline' }, [
+        el('div', { class: 'pf-head' }, [el('span', { class: 'pf-head-k' }, '연표'), axis]),
+        el('div', { class: 'pf-body' }, [grid, el('ol', { class: 'pf-rows' }, [rows, marks])])
+      ]);
+    }
+
+    // 수상 · 사용 툴
+    var awardList = list(prof.awards).filter(function (a) { return a && text(a.title); });
+    var tools = list(prof.tools).filter(function (t) { return t && text(t.group) && paras(t.items).length; });
+    var foot = el('div', { class: 'pf-foot' }, [
+      awardList.length > 0 && el('section', { class: 'pf-card' }, [
+        el('h3', null, '수상'),
+        el('ol', { class: 'pf-awards' }, awardList.map(function (a, k) {
+          var href = firstLink(a.projects);
+          var title = [a.title, text(a.note) && el('span', { class: 'pf-award-note' }, ' ' + a.note)];
+          return el('li', null, [
+            el('span', { class: 'pf-award-no' }, String(k + 1)),
+            el('span', { class: 'pf-award-date' }, a.date),
+            href ? el('a', { class: 'pf-award-t', href: href }, title) : el('span', { class: 'pf-award-t' }, title)
+          ]);
+        }))
+      ]),
+      tools.length > 0 && el('section', { class: 'pf-card' }, [
+        el('h3', null, '사용 툴'),
+        el('dl', { class: 'pf-tools' }, tools.map(function (t) {
+          return el('div', null, [el('dt', null, t.group), el('dd', null, paras(t.items).map(function (x) { return el('span', { class: 'me-chip' }, x); }))]);
+        }))
+      ])
+    ]);
+
+    root.replaceChildren();
+    append(root, [statsNode, tlNode, foot]);
+
+    // 화면에 들어오면 막대가 왼쪽부터 자라남 (움직임 줄이기에서는 바로 보임)
+    if (tlNode && !reduceMQ.matches && 'IntersectionObserver' in window) {
+      tlNode.classList.add('is-wait');
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        tlNode.classList.add('is-in'); io.disconnect();
+      }, { threshold: 0.25 });
+      io.observe(tlNode);
+    }
+  }
+
   /* ---------- 움직임·3D 안내 ----------
      컴퓨터에 '움직임 줄이기'(윈도우: 애니메이션 효과 끄기)가 켜져 있으면 사이트가 정지 화면으로 보이므로,
      화면 아래에 이유와 '움직이는 화면 보기' 버튼을 둠. 3D(WebGL)를 못 쓰는 브라우저는 표지에서 이유를 알림 */
@@ -1275,7 +1387,7 @@
   var meRoot = document.querySelector('[data-me-root]');
   if (meRoot) renderMe(meRoot);
   var historyRoot = document.querySelector('[data-history]');
-  if (historyRoot) renderMe(historyRoot, true);
+  if (historyRoot) renderProfile(historyRoot);
   var aboutRoot = document.querySelector('[data-about]');
   var projectsRoot = document.querySelector('[data-projects-section]');
   var contactRoot = document.querySelector('[data-contact]');

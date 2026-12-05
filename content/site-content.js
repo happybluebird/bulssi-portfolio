@@ -126,6 +126,34 @@ window.BULSSI_SITE = {
         ]
       }
     ],
+    "stats": [
+      { "value": "3년 7개월", "label": "아웃백 홀 매니저", "note": "2022.04~2024.12 · 2025.03~12" },
+      { "value": "956시간", "label": "Microsoft AI School 9기 수료", "note": "팀 프로젝트 3개" },
+      { "value": "4건", "label": "수상", "note": "공모전 2 · 사내 2" }
+    ],
+    "timeline": {
+      "from": "2022.01",
+      "to": "2027.06",
+      "now": "2026.12",
+      "rows": [
+        { "group": "학력", "label": "신구대 미디어콘텐츠과", "spans": [{ "from": "2022.03", "to": "2026.02", "note": "3년제 졸업" }, { "from": "2026.03", "to": "2027.02", "planned": true, "note": "학사 졸업 예정" }] },
+        { "group": "일 · 교육", "label": "아웃백 홀 매니저", "spans": [{ "from": "2022.04", "to": "2024.12" }, { "from": "2025.03", "to": "2025.12" }], "projects": ["outback"] },
+        { "group": "일 · 교육", "label": "MS AI School 9기", "spans": [{ "from": "2025.12", "to": "2026.06" }], "projects": ["school", "moving", "mindpalace"] },
+        { "group": "출판", "label": "「오색바람개비」", "spans": [{ "from": "2023.09", "to": "2023.12" }], "projects": ["osaek"] },
+        { "group": "출판", "label": "「TMDE」", "spans": [{ "from": "2025.03", "to": "2025.06" }], "projects": ["tmde"] },
+        { "group": "출판", "label": "「감&동」 2025년 호", "spans": [{ "from": "2025.01", "to": "2025.12", "yearOnly": true }], "projects": ["gamdong"] },
+        { "group": "채널 · 서비스", "label": "학과 인스타그램", "spans": [{ "from": "2025.03", "to": "2026.01" }], "projects": ["deptsns"] },
+        { "group": "채널 · 서비스", "label": "블로그 기쁜오목눈이", "spans": [{ "from": "2026.02", "ongoing": true }], "projects": ["blog"] },
+        { "group": "채널 · 서비스", "label": "우주도서관", "spans": [{ "from": "2026.05", "ongoing": true }], "projects": ["space"] },
+        { "group": "채널 · 서비스", "label": "OCM 시즌3", "spans": [{ "from": "2026.10", "ongoing": true }], "projects": ["ocm"] }
+      ]
+    },
+    "awards": [
+      { "date": "2023.09", "at": "2023.09", "title": "아웃백 제2회 D.N.A 이달의 사원", "note": "고객의 소리(VOC) 평가" },
+      { "date": "2024.04~06", "at": "2024.05", "title": "아웃백 3개월 연속 이달의 우수사원" },
+      { "date": "2024.11", "at": "2024.11", "title": "대학생 출판콘텐츠 공모전 P-Book 부문 장려상", "note": "「오색바람개비」", "projects": ["osaek"] },
+      { "date": "2025.10", "at": "2025.10", "title": "대학생 출판콘텐츠 공모전 잡지 부문 우수상", "note": "「TMDE」", "projects": ["tmde"] }
+    ],
     "tools": [
       { "group": "AI", "items": ["ChatGPT · Codex", "Claude · Claude Code", "Gemini · Stitch"] },
       { "group": "디자인 · 영상", "items": ["Adobe Illustrator", "Adobe Photoshop", "Adobe Premiere Pro"] },

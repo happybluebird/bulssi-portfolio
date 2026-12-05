@@ -530,9 +530,9 @@ html.hdr-split .site-header {
 /* 자기소개 → 목차: 온기가 점을 밝혀 크림 바탕으로 (js/portfolio.js 의 mountDawn 이 그림) */
 .dawn {
   position: relative;
-  height: 70vh;
-  height: 70svh;
-  min-height: 360px;
+  height: 23vh;     /* 2026-12-05 자기소개 → 이력 간격 2/3 줄임 (70svh → 23svh) */
+  height: 23svh;
+  min-height: 140px;
   background: var(--night);
 }
 .dawn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -1306,12 +1306,12 @@ html.hdr-split .site-header {
   transform: translateY(-2px);
 }
 
-/* 핵심 결과: 확인된 수치만, 움직임 없이 */
-.metrics { margin-top: 32px; }
+/* 핵심 결과: 확인된 수치만, 움직임 없이 (2026-12-05 크기 축소: 넓은 판 → 작은 칸) */
+.metrics { margin-top: 24px; }
 .metrics-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1319,61 +1319,60 @@ html.hdr-split .site-header {
 .metric {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 20px 22px;
+  gap: 0;
+  min-width: 132px;
+  max-width: 240px;
+  padding: 10px 16px 11px;
   border-radius: var(--radius);
   background: var(--paper-2);
 }
-.metric-label { font-size: 13px; color: var(--muted); }
+.metric-label { font-size: 12px; color: var(--muted); }
 .metric-value {
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -.02em;
+  line-height: 1.35;
+  letter-spacing: -.01em;
   font-variant-numeric: tabular-nums;
 }
-.metric-note { font-size: 13px; color: var(--muted); }
-.metrics-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.metric-note { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.metrics-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 
-/* 구성 지도: 요약 → 네 단계의 구조. 정리된 단계는 채운 블록, 보완할 단계는 빈 블록 */
-.story-map { margin-top: 48px; }
+/* 구성 지도: 네 단계로 바로 가는 작은 칩 (2026-12-05 크기 축소). 정리된 단계는 채운 점, 보완할 단계는 빈 점 */
+.story-map { margin-top: 24px; }
 .story-map ol {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .step {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  height: 100%;
-  min-height: 132px;
-  padding: 20px 20px 18px;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 12px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: rgba(255, 255, 255, .4);
   text-decoration: none;
   transition: border-color var(--hover) ease, background-color var(--hover) ease;
 }
 .step:hover { border-color: var(--accent); background: rgba(255, 255, 255, .7); }
 .step-mark {
-  width: 14px;
-  height: 14px;
-  margin-bottom: auto;
-  border-radius: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
   background: var(--accent);
   animation: mark-in 420ms cubic-bezier(.2, .7, .2, 1) both;
   animation-delay: calc(900ms + var(--i, 0) * 110ms);
 }
 .step.is-pending .step-mark { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 @keyframes mark-in { from { opacity: 0; transform: scale(.4); } }
-.step-no { margin-top: 24px; font-size: 12px; letter-spacing: .16em; color: var(--muted); }
-.step-name { font-size: 18px; font-weight: 600; }
-.step-state { font-size: 13px; color: var(--muted); }
+.step-no { font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+.step-name { font-size: 14px; font-weight: 600; }
+.step-state { font-size: 12px; color: var(--muted); }
 
 /* 본문: 문제 / 판단 근거 / 설계·실행 / 결과·한계 */
 .story { margin-top: 72px; }
@@ -1608,9 +1607,6 @@ html.hdr-split .site-header {
 @media (max-width: 720px) {
   .project-grid, .project-grid.is-compact { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .toc-group + .toc-group { margin-top: 88px; }
-  .story-map ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .metrics-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .metric { padding: 16px; }
   .subcover { --ex: 70%; --ey: 28%; min-height: 480px; }
   .subcover.has-cover { min-height: 0; padding: 14px 14px 28px; }
   .subcover.has-cover .subcover-copy { padding: 0 10px; }
@@ -1795,6 +1791,101 @@ html.hdr-split .site-header {
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-on) { scroll-behavior: auto; } }
 #projects, #contact { scroll-margin-top: 80px; }
-#history { scroll-margin-top: -40px; }   /* 위 여백 144px 중 일부를 건너뛰어 제목이 머리말 바로 아래에 오게 */
+#history { scroll-margin-top: 40px; }
 /* 이력: 예전 자기소개 페이지의 학력 · 경력·교육 · 수상 · 활동 · 사용 툴 */
 .history .story { margin-top: 0; }
+
+/* ---------- 02 · PROFILE: 숫자 → 연표 → 수상 · 사용 툴 (js/portfolio.js 의 renderProfile) ---------- */
+.section.history { padding-top: 56px; }   /* 띠와 합쳐 예전 간격의 1/3 */
+.pf-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 64px; padding: 0; list-style: none; border-top: 1px solid var(--text); }
+.pf-stats li { display: flex; flex-direction: column; gap: 2px; padding: 22px 24px 0 0; }
+.pf-stats li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+.pf-stat-v { font-size: clamp(34px, 4vw, 52px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.pf-stat-k { margin-top: 6px; font-size: 15px; font-weight: 500; }
+.pf-stat-n { font-size: 13px; color: var(--muted); }
+
+.pf-timeline { --label: 230px; --group: 92px; }
+.pf-head { display: grid; grid-template-columns: calc(var(--group) + var(--label)) minmax(0, 1fr); align-items: end; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); }
+.pf-head-k { font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+.pf-axis { position: relative; height: 20px; margin-top: 22px; }
+.pf-year { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pf-year:first-child { transform: none; }
+.pf-now-k { position: absolute; bottom: 22px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--accent-ink); }
+.pf-body { position: relative; }
+.pf-grid { position: absolute; inset: 0 0 0 calc(var(--group) + var(--label)); pointer-events: none; }
+.pf-gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.pf-now { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--accent); }
+.pf-rows { margin: 0; padding: 0; list-style: none; }
+.pf-row { display: grid; grid-template-columns: var(--group) var(--label) minmax(0, 1fr); align-items: center; min-height: 40px; }
+.pf-row.is-group-start { border-top: 1px solid var(--line); }
+.pf-row:first-child { border-top: 0; }
+.pf-group { margin: 0; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.pf-label { display: inline-flex; align-items: center; gap: 6px; padding-right: 16px; font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none; }
+.pf-label svg { width: 14px; height: 14px; opacity: 0; transform: translateX(-4px); transition: opacity var(--hover) ease, transform var(--hover) ease; color: var(--accent-ink); }
+a.pf-label:hover, a.pf-label:focus-visible { color: var(--accent-ink); }
+a.pf-label:hover svg, a.pf-label:focus-visible svg { opacity: 1; transform: none; }
+.pf-label-muted { font-size: 12px; font-weight: 400; color: var(--muted); }
+.pf-track { position: relative; height: 40px; }
+.pf-bar { position: absolute; top: 50%; height: 10px; margin-top: -5px; border-radius: 999px; background: var(--text); transform-origin: left center; transition: transform 900ms cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.pf-bar.is-planned { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); background-image: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 8px); background-size: 100% 1.5px; background-repeat: no-repeat; background-position: center; }
+.pf-bar.is-year { background: repeating-linear-gradient(135deg, var(--surface) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px var(--surface); }
+.pf-bar.is-ongoing { background: linear-gradient(90deg, var(--text) 0%, var(--text) 45%, var(--accent) 100%); }
+.pf-ember { position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #FFD9A8; box-shadow: 0 0 0 3px rgba(233, 160, 102, .35), 0 0 16px 4px rgba(233, 140, 70, .55); animation: pf-ember 2.4s ease-in-out infinite; }
+@keyframes pf-ember { 50% { box-shadow: 0 0 0 5px rgba(233, 160, 102, .2), 0 0 22px 7px rgba(233, 140, 70, .45); } }
+.pf-mark { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--accent-ink); color: var(--bg); font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; transition: transform 500ms ease, opacity 500ms ease; transition-delay: calc(600ms + var(--k, 0) * 80ms); }
+.pf-timeline.is-wait .pf-bar { transform: scaleX(0); }
+.pf-timeline.is-wait .pf-mark { transform: scale(.3); opacity: 0; }
+.pf-timeline.is-wait .pf-ember { opacity: 0; }
+.pf-timeline.is-in .pf-bar { transform: none; }
+.pf-timeline.is-in .pf-mark { transform: none; opacity: 1; }
+.pf-timeline.is-in .pf-ember { opacity: 1; }
+.pf-ember { transition: opacity 400ms ease 1100ms; }
+
+.pf-foot { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; margin-top: 64px; }
+.pf-card { padding: 28px 28px 30px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .35); }
+.pf-card h3 { margin: 0 0 18px; font-size: 13px; font-weight: 500; letter-spacing: .14em; color: var(--muted); }
+.pf-awards { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pf-awards li { display: grid; grid-template-columns: 22px 84px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.pf-award-no { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-ink); color: var(--bg); font-size: 12px; font-weight: 600; line-height: 22px; text-align: center; align-self: center; }
+.pf-award-date { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pf-award-t { font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--text); text-decoration: none; }
+a.pf-award-t:hover { color: var(--accent-ink); }
+.pf-award-note { font-weight: 400; color: var(--muted); }
+.pf-tools { display: grid; gap: 14px; margin: 0; }
+.pf-tools div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.pf-tools dt { font-size: 13px; color: var(--muted); }
+.pf-tools dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+
+@media (max-width: 900px) {
+  .pf-timeline { --label: 170px; --group: 0px; }
+  .pf-group { display: none; }
+  .pf-foot { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .pf-stats { grid-template-columns: minmax(0, 1fr); }
+  .pf-stats li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+  .pf-timeline { --label: 0px; }
+  .pf-head { display: block; }
+  .pf-head-k { display: none; }
+  .pf-year { font-size: 11px; }
+  .pf-row { grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
+  .pf-label { font-size: 14px; }
+  .pf-track { height: 22px; }
+  .pf-grid { inset: 0; }
+  .pf-awards li { grid-template-columns: 22px minmax(0, 1fr); }
+  .pf-award-date { grid-column: 2; }
+  .pf-award-t { grid-column: 2; }
+  .pf-tools div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-on) .pf-ember { animation: none; }
+}
+
+/* 머리말 메뉴 4개(ABOUT · PROFILE · PROJECT · CONTACT)가 휴대폰 너비에 들어가게 */
+@media (max-width: 480px) {
+  .nav { gap: 14px; }
+  .nav a { font-size: 11.5px; letter-spacing: .06em; }
+}
+@media (max-width: 420px) {
+  .brand { gap: 0; font-size: 0; }   /* 좁은 화면에서는 불씨 마크만 보임 (이름 글자는 화면 낭독기에 그대로 읽힘) */
+}

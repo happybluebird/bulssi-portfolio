@@ -18,7 +18,7 @@ window.BULSSI_PROJECTS = {
       "displayProblem": "팀 인센티브 ‘하스필 야시장’으로 객단가 37,000원 → 43,000원(+16%), 2024년 전국 매출 1위",
       "problem": [
         "하남스타필드점 홀 매니저(2022.04~2024.12 · 2025.03~12). ‘하스필 야시장’(2024.05~07) 도입 전 객단가는 37,000원이었습니다.",
-        "팀 단위로 객단가를 올릴 인센티브 프로그램 ‘하스필 야시장’을 설계해야 했습니다."
+        "분기 매출 목표 달성이 어려워 보이던 시기라, 홀 직원 전체가 메뉴를 권할 이유를 만들어야 했습니다."
       ],
       "judgmentEvidence": [
         "시간대별 매출·주문 패턴을 분석해 메뉴 제안 방식을 정했습니다."
@@ -26,7 +26,7 @@ window.BULSSI_PROJECTS = {
       "approach": [
         {
           "label": "하스필 야시장",
-          "text": "메뉴 제안 방식 교육 → 매주 결과 확인·조정"
+          "text": "홀 직원 48명 · 4개 팀. 판매 · 굿코멘트 · 객단가에 점수를 주고 POS 데이터로 집계해 매일 마감 뒤 순위 공유 → 메뉴 제안 방식 교육 → 결과 확인·조정"
         },
         {
           "label": "월별 팀 경쟁",
@@ -77,29 +77,29 @@ window.BULSSI_PROJECTS = {
       },
       "detailImages": [
         {
-          "src": "assets/projects/outback-board-08.jpg",
+          "src": "assets/projects/outback-board-08-full.jpg",
           "alt": "8월 국내 여행 보드게임 판",
-          "width": 533,
-          "height": 319,
+          "width": 640,
+          "height": 640,
           "caption": "8월 · 국내 여행 보드게임(40칸·4팀) · 객단가 전월 대비 +2,712원"
         },
         {
-          "src": "assets/projects/outback-board-09.jpg",
+          "src": "assets/projects/outback-board-09-full.jpg",
           "alt": "9월 가을 단풍 나무 판",
-          "width": 534,
-          "height": 319,
+          "width": 640,
+          "height": 537,
           "caption": "9월 · 가을 단풍 나무(팀별 판에 단풍잎 스티커·토·일 2배) · 객단가 전월 대비 −482원"
         },
         {
-          "src": "assets/projects/outback-board-10.jpg",
+          "src": "assets/projects/outback-board-10-full.jpg",
           "alt": "10월 한가위 보름달 윷놀이 판",
-          "width": 533,
-          "height": 319,
+          "width": 640,
+          "height": 640,
           "caption": "10월 · 한가위 보름달 윷놀이(8×8 외곽 트랙·대각선 지름길) · 객단가 전월 대비 +1,285원"
         }
       ],
       "contentStatus": "from_portfolio_2026_10",
-      "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10)",
+      "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10) · 노션 경험 재료·업무 기록 정리(2026.12.04)",
       "cover": {
         "type": "board",
         "image": {
@@ -421,14 +421,15 @@ window.BULSSI_PROJECTS = {
       "period": "2026.05.17 ~ 운영 중",
       "outcome": [
         "국내 활성 사용자 109명 · 참여율 73.2% · 평균 참여 시간 1분 48초(전체 기준 246명 · 46.4% · 49초, 세션 351).",
+        "생일 페이지 2개 조회 676회로 메인(196회)의 3.4배, 이탈률은 16.7% · 19.6%로 메인 53.2%보다 낮았습니다(GA4 10.23~11.19).",
         "2026.07 보안 문제 3건(API 키 노출 2건 · 결제 없이 유료 등급 획득 1건)을 조치했고, 11.04 운영 JS 12개 점검에서 비밀키는 0건이었습니다.",
         "교사·강사 7명 평가(2026.11.1~2, MARS 5점 척도): 종합 3.57 · 시각 정보 4.43 · 만든 곳의 신뢰 1.86. 7명 중 5명이 출처 표시로 믿음이 커졌다고 답했습니다.",
-        "개발 기록(커밋 · AI 대화 · 기획 문서)으로 종단적 사례연구 논문을 쓰고 있습니다(한국콘텐츠학회논문지 투고 예정)."
+        "개발 기록(커밋 · AI 대화 · 기획 문서)으로 종단적 사례연구 논문을 쓰고 있습니다(제1저자). 2026.10.21 학과 학술세미나에서 발표했고, 2026.12 한국콘텐츠학회논문지에 투고할 예정입니다."
       ],
       "limitations": [
         {
           "label": "한계",
-          "text": "학술제 발표(10.21)로 들어온 국내 방문 55명 중 다음 날 돌아온 사람은 1명, 매일 메일 구독은 99명 중 1명이었습니다. 재방문 장치(친구 생일 · 캘린더)는 유입보다 늦은 10.23에 붙였습니다. 5~7월 수익 모델을 바꾸며 만든 기능 상당수는 나중에 지웠습니다(7·8월 삭제 줄이 추가보다 많음)."
+          "text": "학술제 발표(10.21)로 들어온 국내 방문 55명 중 다음 날 돌아온 사람은 1명, 매일 메일 구독은 99명 중 1명이었습니다. 재방문 장치(친구 생일 · 캘린더)는 유입보다 늦은 10.23에 붙였습니다. 5~7월 수익 모델을 바꾸며 만든 기능 상당수는 나중에 지웠습니다(7·8월 삭제 줄이 추가보다 많음). 매일 메일이 재방문을 늘리는지는 아직 검증하지 못했습니다."
         }
       ],
       "learned": [
@@ -449,8 +450,8 @@ window.BULSSI_PROJECTS = {
       "image": {
         "src": "assets/projects/space-cover.jpg",
         "alt": "우주도서관 첫 화면: 내가 태어난 날, NASA는 무엇을 올렸을까",
-        "width": 600,
-        "height": 500,
+        "width": 720,
+        "height": 598,
         "showInDetail": false
       },
       "contentStatus": "from_docs_2026_11",
@@ -483,9 +484,16 @@ window.BULSSI_PROJECTS = {
           "height": 740,
           "alt": "우주도서관 시연 영상: 생일을 넣어 그날 NASA 사진과 한국어 해설을 보고, 오늘의 우주와 천체보관소를 둘러봄",
           "caption": "실제 사이트 시연(2026.11.05 녹화, 19초로 줄임: 날짜 입력은 2배·나머지는 1.25배 빠르게) · 생일 우주 → 한국어 해설 → 오늘의 우주 → 천체보관소"
+        },
+        {
+          "src": "assets/projects/space-seminar.jpg",
+          "alt": "학과 학술세미나에서 우주도서관 사례연구를 발표하는 모습",
+          "width": 1200,
+          "height": 900,
+          "caption": "2026.10.21 학과 학술세미나 발표 · 우주도서관 종단 사례연구(제1저자)"
         }
       ],
-      "sourceNote": "우주도서관 개발 기록(2026.10.23) · 논문 원고(2026.10)·진행보고(2026.11.09) · 교사 평가 결과(2026.11.01~02) · 김시언_포트폴리오_카카오뱅크.pdf (2026.10) · 보안 3건은 사실 기준표(2026.11.06)",
+      "sourceNote": "우주도서관 개발 기록(2026.10.23) · 논문 원고(2026.10)·진행보고(2026.11.09) · 교사 평가 결과(2026.11.01~02) · 김시언_포트폴리오_카카오뱅크.pdf (2026.10) · 보안 3건은 사실 기준표(2026.11.06) · 노션 경험 재료·업무 기록 정리(2026.12.04)",
       "metrics": [
         {
           "value": "109명",
@@ -516,16 +524,16 @@ window.BULSSI_PROJECTS = {
     {
       "id": "ocm",
       "name": "OCM",
-      "desc": "치지직 시청자 수를 5일간 모아 KPI를 점유율로 재설계, 인스타그램 17일간 게시물 13개",
+      "desc": "공식 인스타그램 팔로워 628명(목표 200명), 치지직 시청자 수를 5일간 모아 KPI를 점유율로 재설계",
       "tags": "오버워치 크리에이터 매거진 인스타그램 카드뉴스 릴스 KPI",
       "problem": [
         "OCM 시즌3(오버워치 크리에이터 대회). 2020년 시즌1·2 생방송 평균 시청자는 216명 → 176명이었고, 시즌3 목표는 300명이었습니다.",
-        "SNS 홍보·마케팅과 데이터를 맡아 대회 전에 공식 인스타그램을 열고 운영해야 했습니다."
+        "2020년 시즌2 이후 멈춘 대회라 알릴 채널이 없었습니다. SNS 홍보·마케팅과 데이터를 맡아 공식 인스타그램을 열고 운영해야 했습니다(제안서상 팔로워 목표 200명)."
       ],
       "approach": [
         {
           "label": "인스타그램",
-          "text": "@ocm.magazine(OCM = Overwatch Creator Magazine) 개설·운영"
+          "text": "@ocm.magazine(OCM = Overwatch Creator Magazine) 개설·운영, Meta 데이터 대시보드로 게시물 성과 확인"
         },
         {
           "label": "편성",
@@ -534,6 +542,18 @@ window.BULSSI_PROJECTS = {
         {
           "label": "제작",
           "text": "카드뉴스 7단계 중 4단계를 자동으로 돌리는 반자동 파이프라인(카드뉴스 자동화 참고)"
+        },
+        {
+          "label": "메이플 스타일 프사 시리즈",
+          "text": "1편에 개인 문의가 오자 3편을 더 만들어 참가자 모집 기간에 맞춰 게시(2026.10.28~11.21). 댓글을 달면 Littly 자동 DM으로 링크를 보냄"
+        },
+        {
+          "label": "공유.zip 정보 정리 시리즈",
+          "text": "Meta CSV로 시리즈별 성과를 비교하고, 같은 형식을 이어서 게시(2026.10.15~11.19)"
+        },
+        {
+          "label": "협찬 제안서",
+          "text": "A4 18쪽 작성에 참여. 크리에이터의 기존 스폰서와 겹치지 않게 배너 위치를 조율하고, 게임사 2곳(10/20) → 게이밍 기어(10/26~) → 푸드(11/2~) 순서로 발송"
         }
       ],
       "evidence": null,
@@ -543,8 +563,9 @@ window.BULSSI_PROJECTS = {
       "role": "SNS 홍보·마케팅 · 데이터",
       "period": "2026 시즌3",
       "outcome": [
-        "개설 17일 만에 게시물 13개 · 릴스 평균 조회수 326회 · 팔로워 45명(2026.10.11 개설 → 10.28 기준).",
-        "대회 전 목표(시즌3 제안서)는 팔로워 200명 · 릴스 조회수 1,000회입니다."
+        "팔로워 628명(목표 200명의 314%) · 조회 298,340회(2026.11.26 기준).",
+        "메이플 스타일 프사 4편이 게시물 45개가 받은 공유의 85.8%를 차지했습니다. 도달 93,144 → 자동 DM 2,651건 → 링크 클릭 2,176회.",
+        "공유.zip 시리즈는 같은 형식을 이어 올리자 회당 조회가 5,196 → 6,281 → 8,626회로 늘었습니다."
       ],
       "link": "https://www.instagram.com/ocm.magazine/",
       "image": {
@@ -557,32 +578,60 @@ window.BULSSI_PROJECTS = {
         "showInDetail": false
       },
       "contentStatus": "from_portfolio_2026_10",
-      "displayProblem": "치지직 시청자 수를 5일간 모아 KPI를 점유율로 재설계, 인스타그램 17일간 게시물 13개",
+      "displayProblem": "공식 인스타그램 팔로워 628명(목표 200명), 치지직 시청자 수를 5일간 모아 KPI를 점유율로 재설계",
       "judgmentEvidence": [
         "치지직 오버워치 카테고리 시청자 수를 2026.9.9~9.13 22시에 직접 수집했습니다: 9/9(수) 6,000 · 9/10(목) 9,800 · 9/11(금) 8,000 · 9/12(토) 4,000 · 9/13(일, 대회일) 10,000명.",
         "같은 금요일에도 14시 600명, 22시 8,000명으로 시간대 차이가 컸습니다.",
         "그래서 목표를 평균 시청자 수(S2 대비 +70%인 300명)에서 카테고리 점유율로 바꿨습니다: 드래프트(12/13 18시) 60%, 본대회(12/19~20 14시) 50%."
       ],
-      "detailImages": [],
-      "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10)",
-      "metrics": [
+      "detailImages": [
         {
-          "value": "13개",
-          "label": "게시물",
-          "note": "개설 17일 만"
+          "src": "assets/projects/ocm-card-maple.jpg",
+          "alt": "메이플 스타일 오버워치 영웅 프로필 사진 16종을 모은 카드 표지 「메이플 프사.zip」",
+          "width": 800,
+          "height": 1000,
+          "caption": "메이플 스타일 프사 시리즈 대표 컷 · 4편이 공유의 85.8%"
         },
         {
-          "value": "326회",
-          "label": "릴스 평균 조회수",
-          "note": "대회 전 목표 1,000"
+          "src": "assets/projects/ocm-card-pcspec.jpg",
+          "alt": "카드뉴스 표지 「피방 첫판 렉, PC 사양 탓일까요?」",
+          "width": 800,
+          "height": 1000,
+          "caption": "정보 카드뉴스 · 피방 첫판 렉, PC 사양 탓일까요?"
         },
         {
-          "value": "45명",
-          "label": "팔로워",
-          "note": "대회 전 목표 200"
+          "src": "assets/projects/ocm-proposal-2.jpg",
+          "alt": "협찬 제안서 본문: 대회 개요와 한눈에 보는 제안",
+          "width": 777,
+          "height": 1100,
+          "caption": "협찬 제안서(A4 18쪽 중 2쪽, 회사명 가림)"
+        },
+        {
+          "src": "assets/projects/ocm-proposal-3.jpg",
+          "alt": "협찬 제안서 본문: 성과 측정과 보고",
+          "width": 777,
+          "height": 1100
         }
       ],
-      "metricsNote": "2026.10.11 개설 → 10.28 기준",
+      "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10) · 노션 경험 재료·업무 기록 정리(2026.12.04)",
+      "metrics": [
+        {
+          "value": "628명",
+          "label": "팔로워",
+          "note": "목표 200명"
+        },
+        {
+          "value": "298,340회",
+          "label": "조회",
+          "note": "2026.11.26 기준"
+        },
+        {
+          "value": "85.8%",
+          "label": "프사 시리즈 4편의 공유 비중",
+          "note": "게시물 45개 중"
+        }
+      ],
+      "metricsNote": "Meta 인사이트 · 2026.11.26 기준",
       "linkLabel": "@ocm.magazine",
       "cover": {
         "type": "book",
@@ -726,7 +775,13 @@ window.BULSSI_PROJECTS = {
         ],
         "markImage": "assets/projects/ocm-logo.jpg",
         "caption": "게시한 카드뉴스 17세트 · 121장 · 2026.10.15~11.04"
-      }
+      },
+      "learned": [
+        {
+          "label": "퍼짐과 행동은 따로 본다",
+          "text": "도달이 가장 큰 편의 DM 비율이 가장 낮았음"
+        }
+      ]
     },
     {
       "id": "blog",
@@ -780,7 +835,7 @@ window.BULSSI_PROJECTS = {
       ],
       "outcome": [
         "에세이 중심(02.19~08.22 · 129편 · 하루 약 5회) → 공연 정보 병행(08.23~10.27 · 정보 글 132편 + 에세이 28편 · 하루 약 159회).",
-        "9월 하루 평균 118.6회로 목표 100회를 넘었고, 10/5 애드포스트가 승인됐습니다(신청 후 43일).",
+        "9월 하루 평균 118.6회로 목표 100회를 넘었고(9월 검색 유입 96.65%), 10/5 애드포스트가 승인됐습니다(신청 후 43일).",
         "2026년 누적 조회수 11,325회 중 92%가 공연 글 시작 후입니다. 공연 글은 글 수의 46%이지만 조회 비중은 79%입니다. 10월 1~27일 6,001회(하루 평균 222회), 예상수익 누적 3,556원(10/5~10/27)."
       ],
       "learned": [
@@ -834,31 +889,31 @@ window.BULSSI_PROJECTS = {
         {
           "src": "assets/projects/blog-card-1.jpg",
           "alt": "이무진 콘서트 예매 정보 카드",
-          "width": 398,
-          "height": 298,
+          "width": 900,
+          "height": 675,
           "caption": "공연 정보 카드 · 예매 일정·공연 정보·가격을 한 장에 정리하고, 아티스트 사진 대신 블로그 캐릭터 오목눈이를 사용"
         },
         {
           "src": "assets/projects/blog-card-2.jpg",
           "alt": "변진섭 콘서트 예매 정보 카드",
-          "width": 398,
-          "height": 298
+          "width": 900,
+          "height": 675
         },
         {
           "src": "assets/projects/blog-card-3.jpg",
           "alt": "사이먼 도미닉 콘서트 예매 정보 카드",
-          "width": 397,
-          "height": 298
+          "width": 900,
+          "height": 675
         },
         {
           "src": "assets/projects/blog-card-4.jpg",
           "alt": "홍이삭 소극장 콘서트 예매 정보 카드",
-          "width": 399,
-          "height": 298
+          "width": 900,
+          "height": 675
         }
       ],
       "contentStatus": "from_portfolio_2026_10",
-      "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10)",
+      "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10) · 노션 경험 재료·업무 기록 정리(2026.12.04)",
       "cover": {
         "type": "flight",
         "label": "하루 평균 조회",
@@ -1145,6 +1200,10 @@ window.BULSSI_PROJECTS = {
           "label": "성과 분석 · 자동",
           "text": "매일 CSV 수집, 게시 후 7·14·30일 비교"
         },
+        {
+          "label": "릴스",
+          "text": "Claude Code + Higgsfield로 제작"
+        },
         "분업: 시언(기획 결정 · 검수 · 승인) · Aside(빌드 · Figma · 게시 · CSV) · Claude Code(스크립트 · 인사이트 분석). Figma ‘OCM 카드뉴스 아카이브’에서 새 버전은 이전 버전 위에 쌓고 지우지 않습니다(최대 v15)."
       ],
       "outcome": [
@@ -1166,7 +1225,7 @@ window.BULSSI_PROJECTS = {
         }
       ],
       "contentStatus": "from_portfolio_2026_10",
-      "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10)",
+      "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10) · 노션 경험 재료·업무 기록 정리(2026.12.04)",
       "cover": {
         "type": "video",
         "src": "assets/projects/cardnews-demo.mp4",
@@ -1296,7 +1355,7 @@ window.BULSSI_PROJECTS = {
       "approach": [
         {
           "label": "내 역할",
-          "text": "UI 제작·디자인, 도메인 리서치, AI 윤리 6대 원칙 정리, 데이터 수집·전처리, 등기부등본 학습 데이터 라벨링, 앱 테스트, 발표 슬라이드 구성"
+          "text": "서비스 기획(20·30·40대 퍼소나), 전체 화면 UI 제작·디자인, 도메인 리서치, AI 윤리 6대 원칙 정리, 데이터 수집·전처리, 등기부등본 학습 데이터 라벨링, 앱 테스트, 발표 슬라이드 34장 구성"
         },
         {
           "label": "발표",
@@ -1321,7 +1380,8 @@ window.BULSSI_PROJECTS = {
       ],
       "outcome": [
         "React Native(Expo) 앱으로 체크리스트 · 등기부등본 해석기 · 꽉꽉봇을 만들었습니다.",
-        "법령 1,635 · 해설 340 · 기관 매핑 122건으로 검색 인덱스 3개를 만들었습니다."
+        "법령 1,635 · 해설 340 · 기관 매핑 122건으로 검색 인덱스 3개를 만들었습니다.",
+        "MS AI School 9기 2차 팀 프로젝트 6팀 중 1위."
       ],
       "role": "UI 디자인 · 리서치 · 발표",
       "period": "2026.04.13 ~ 04.26",
@@ -1340,7 +1400,7 @@ window.BULSSI_PROJECTS = {
         }
       ],
       "contentStatus": "from_github_2026_11",
-      "sourceNote": "GitHub 저장소 README (2026.11 확인)",
+      "sourceNote": "GitHub 저장소 README (2026.11 확인) · 노션 경험 재료·업무 기록 정리(2026.12.04)",
       "cover": {
         "type": "video",
         "frame": "phone",
@@ -1348,7 +1408,15 @@ window.BULSSI_PROJECTS = {
         "webm": "assets/projects/moving-demo.webm",
         "poster": "assets/projects/moving-demo-poster.jpg",
         "url": "이사이상무 앱"
-      }
+      },
+      "metrics": [
+        {
+          "value": "1위",
+          "label": "2차 팀 프로젝트",
+          "note": "6팀 중"
+        }
+      ],
+      "metricsNote": "팀 결과"
     },
     {
       "id": "mindpalace",
@@ -1372,6 +1440,10 @@ window.BULSSI_PROJECTS = {
         {
           "label": "멘토 피드백",
           "text": "범용 도메인 대신 한국사 · AI 교안으로 좁혀 검증하고, 직접 조립한 파이프라인 대신 GraphRAG를 본체로 삼았습니다."
+        },
+        {
+          "label": "의견 조율",
+          "text": "팀원 2명의 의견이 부딪혔을 때 두 안이 겹치는 부분부터 반영하자고 설득해 기획을 확정했습니다."
         }
       ],
       "approach": [
@@ -1450,7 +1522,7 @@ window.BULSSI_PROJECTS = {
         }
       ],
       "contentStatus": "from_github_2026_11",
-      "sourceNote": "GitHub 저장소 README·CONTRIBUTORS·커밋 기록 (2026.11 확인). 시연 영상은 팀 GitHub Pages 포트폴리오 데모, 화면 2장은 저장소 docs/ui(라이브 데모 캡처)",
+      "sourceNote": "GitHub 저장소 README·CONTRIBUTORS·커밋 기록 (2026.11 확인). 시연 영상은 팀 GitHub Pages 포트폴리오 데모, 화면 2장은 저장소 docs/ui(라이브 데모 캡처) · 노션 경험 재료·업무 기록 정리(2026.12.04)",
       "cover": {
         "type": "video",
         "src": "assets/projects/palace-live.mp4",
@@ -1458,6 +1530,191 @@ window.BULSSI_PROJECTS = {
         "poster": "assets/projects/palace-live-poster.jpg",
         "url": "phreno0.github.io · 기억의 궁전"
       }
+    },
+    {
+      "id": "gamdong",
+      "name": "「감&동」 2025년 호",
+      "categories": [
+        "출판"
+      ],
+      "desc": "신구대 미디어콘텐츠과 정규 잡지 84쪽 · 500부, 원고 21편 중 12편 집필",
+      "displayProblem": "신구대 미디어콘텐츠과 정규 잡지 84쪽 · 500부, 원고 21편 중 12편 집필",
+      "problem": [
+        "신구대학교 미디어콘텐츠과가 해마다 축제에서 나눠 주는 정규 잡지입니다.",
+        "84쪽을 백마대동제 날짜에 맞춰 내야 했습니다."
+      ],
+      "judgmentEvidence": [
+        {
+          "label": "독자",
+          "text": "신구대 학생 중 새로운 것을 찾아보고 직접 경험하기 좋아하는 학생으로 좁혔습니다."
+        }
+      ],
+      "approach": [
+        {
+          "label": "탐방 기획",
+          "text": "성수 팝업스토어(빵빵이 팝업) · 디즈니 기획전 · 서울디자인페스티벌을 다녀와 소개"
+        },
+        {
+          "label": "내 역할",
+          "text": "기획부장. 디자인 총괄 · 레이아웃 배치 · 원고 21편 중 12편 주 필자 · 전체 원고 검수"
+        }
+      ],
+      "outcome": [
+        "84쪽 · 500부를 축제 날짜에 맞춰 내고 백마대동제에서 배포했습니다. E북도 함께 만들었습니다."
+      ],
+      "metrics": [
+        {
+          "value": "84쪽",
+          "label": "분량"
+        },
+        {
+          "value": "500부",
+          "label": "발행",
+          "note": "백마대동제 배포"
+        },
+        {
+          "value": "12편",
+          "label": "주 필자",
+          "note": "원고 21편 중"
+        }
+      ],
+      "role": "기획부장 · 디자인 총괄 · 원고 · 검수",
+      "period": "2025",
+      "link": null,
+      "image": {
+        "src": "assets/projects/gamdong-spreads.jpg",
+        "alt": "「감&동」 2025년 호 표지와 탐방 기사 펼침면들",
+        "width": 1260,
+        "height": 908,
+        "caption": "「감&동」 2025년 호 표지와 펼침면"
+      },
+      "detailImages": [],
+      "contentStatus": "from_portfolio_2026_11",
+      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04)"
+    },
+    {
+      "id": "tmde",
+      "name": "「TMDE」",
+      "categories": [
+        "출판"
+      ],
+      "desc": "2025년 상반기 미디어 트렌드를 한 권에 담은 잡지 126쪽, 대학생 출판콘텐츠 공모전 우수상",
+      "displayProblem": "2025년 상반기 미디어 트렌드를 한 권에 담은 잡지 126쪽, 대학생 출판콘텐츠 공모전 우수상",
+      "tags": "TMDE TΣDE Trend Media Experience 잡지 InDesign 출판콘텐츠 공모전",
+      "problem": [
+        "TMDE(Trend Media Experience)는 2025년 상반기 미디어 소식을 한 번에 보고 싶은 독자를 위한 잡지입니다.",
+        "과학 분야 원고와 레이아웃을 맡았습니다."
+      ],
+      "judgmentEvidence": [
+        {
+          "label": "원고 기준",
+          "text": "미디어와 AI, 과학기술을 이야기할 때 빠질 수 없는 주제인가"
+        },
+        "과학 미디어 이슈 10개를 모으고, 이 기준으로 대표 4개를 골랐습니다."
+      ],
+      "approach": [
+        {
+          "label": "제목 표기",
+          "text": "M을 합의 기호 Σ(시그마)로 바꿔 「TΣDE」로 표기. 트렌드와 미디어 경험을 더한다는 뜻"
+        },
+        {
+          "label": "과학 분야 4편",
+          "text": "AI는 어디까지 확장될 수 있을까? · 이세돌 VS 알파고 · 제2의 지구 화성 · 실생활 속 과학(106~121쪽)"
+        },
+        {
+          "label": "내 역할",
+          "text": "과학 분야 원고 · 레이아웃(InDesign)"
+        }
+      ],
+      "outcome": [
+        "126쪽 · 40부를 발행했습니다.",
+        "제12회 대학생 출판콘텐츠 공모전 잡지 부문 우수상(2025.10.31, (사)출판문화학회)."
+      ],
+      "metrics": [
+        {
+          "value": "126쪽",
+          "label": "분량"
+        },
+        {
+          "value": "40부",
+          "label": "발행"
+        },
+        {
+          "value": "우수상",
+          "label": "잡지 부문",
+          "note": "제12회 대학생 출판콘텐츠 공모전"
+        }
+      ],
+      "role": "과학 분야 원고 · 레이아웃",
+      "period": "2025.03 – 06",
+      "link": null,
+      "image": {
+        "src": "assets/projects/tmde-spreads.jpg",
+        "alt": "TMDE 과학 분야 펼침면 4개: AI, 이세돌 VS 알파고, 제2의 지구 화성, 실생활 속 과학",
+        "width": 900,
+        "height": 650
+      },
+      "detailImages": [
+        {
+          "src": "assets/projects/tmde-cover.jpg",
+          "alt": "M 자리에 시그마(Σ)를 넣은 「TΣDE」 표지",
+          "width": 489,
+          "height": 488,
+          "caption": "표지 · M을 Σ로 바꾼 「TΣDE」"
+        },
+        {
+          "src": "assets/projects/tmde-spreads.jpg",
+          "alt": "TMDE 과학 분야 펼침면 4개: AI, 이세돌 VS 알파고, 제2의 지구 화성, 실생활 속 과학",
+          "width": 900,
+          "height": 650,
+          "caption": "과학 분야 원고 · 레이아웃(106~121쪽)"
+        }
+      ],
+      "contentStatus": "from_portfolio_2026_11",
+      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04)"
+    },
+    {
+      "id": "osaek",
+      "name": "「오색바람개비」",
+      "categories": [
+        "출판"
+      ],
+      "desc": "서울 공원 5곳을 직접 다녀와 소개한 P-북, 대학생 출판콘텐츠 공모전 장려상",
+      "displayProblem": "서울 공원 5곳을 직접 다녀와 소개한 P-북, 대학생 출판콘텐츠 공모전 장려상",
+      "problem": [
+        "서울에서 어느 공원에 갈지 고민하는 사람을 위해, 공원 5곳을 직접 다녀와 공원 정보와 근처 놀거리를 소개하는 P-북을 만들었습니다."
+      ],
+      "approach": [
+        {
+          "label": "내 역할",
+          "text": "레이아웃 선정 · 디자인 시안 · 사진 구도, Part.3 올림픽공원 편"
+        }
+      ],
+      "outcome": [
+        "제11회 대학생 출판콘텐츠 공모전 P-Book 부문 장려상(2024.11.07, (사)출판문화학회)."
+      ],
+      "metrics": [
+        {
+          "value": "장려상",
+          "label": "P-Book 부문",
+          "note": "제11회 대학생 출판콘텐츠 공모전"
+        },
+        {
+          "value": "5곳",
+          "label": "직접 다녀온 서울 공원"
+        }
+      ],
+      "role": "레이아웃 · 디자인 시안 · Part.3 올림픽공원 편",
+      "period": "2023.09 – 12",
+      "link": null,
+      "image": null,
+      "detailImages": [],
+      "cover": {
+        "type": "symbol",
+        "symbol": "book"
+      },
+      "contentStatus": "from_portfolio_2026_11",
+      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04) · 작업 이미지 없음"
     }
   ]
 };

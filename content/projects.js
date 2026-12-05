@@ -1715,6 +1715,74 @@ window.BULSSI_PROJECTS = {
       },
       "contentStatus": "from_portfolio_2026_11",
       "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04) · 작업 이미지 없음"
+    },
+    {
+      "id": "deptsns",
+      "name": "학과 공식 인스타그램",
+      "categories": [
+        "마케팅"
+      ],
+      "desc": "신구대 미디어콘텐츠과 인스타그램 10개월 운영, 카드뉴스 11개 · 직접 편집한 릴스 2편 3,085회",
+      "displayProblem": "신구대 미디어콘텐츠과 인스타그램 10개월 운영, 카드뉴스 11개 · 직접 편집한 릴스 2편 3,085회",
+      "tags": "학과 인스타그램 shingu_mecon 카드뉴스 릴스 Premiere Pro 신구 EXPO",
+      "problem": [
+        "신구대학교 미디어콘텐츠과 공식 인스타그램(@shingu_mecon)의 SNS 운영을 2025.03부터 2026.01까지 맡았습니다.",
+        "학과 소식과 2025 신구 EXPO(10.22~10.24)를 알리는 카드뉴스와 릴스를 만들어야 했습니다."
+      ],
+      "approach": [
+        {
+          "label": "카드뉴스",
+          "text": "학과 소식 카드뉴스 11개 기획·디자인, 2025 신구 EXPO 홍보 카드뉴스"
+        },
+        {
+          "label": "릴스",
+          "text": "릴스 3개 중 2개를 Premiere Pro로 직접 편집: 「올해 미콘과 학생회」 · 「2025 미콘과 클립 랭킹 TOP5」"
+        }
+      ],
+      "outcome": [
+        "직접 편집한 릴스 2편 조회 1,677회 · 1,408회, 합계 3,085회(인스타그램 인사이트, 2026.11.20 기준)."
+      ],
+      "metrics": [
+        {
+          "value": "11개",
+          "label": "카드뉴스"
+        },
+        {
+          "value": "3,085회",
+          "label": "직접 편집한 릴스 2편 조회",
+          "note": "1,677회 · 1,408회"
+        }
+      ],
+      "metricsNote": "인스타그램 인사이트 · 2026.11.20 기준",
+      "role": "SNS 운영 · 카드뉴스 기획·디자인 · 릴스 편집",
+      "period": "2025.03 – 2026.01",
+      "link": "https://www.instagram.com/shingu_mecon/",
+      "linkLabel": "@shingu_mecon",
+      "image": {
+        "src": "assets/projects/dept-expo-card.jpg",
+        "alt": "2025 신구 EXPO 미디어콘텐츠과 홍보 카드뉴스 표지(2025.10.22~10.24)",
+        "width": 600,
+        "height": 600,
+        "caption": "2025 신구 EXPO 홍보 카드뉴스 표지"
+      },
+      "detailImages": [
+        {
+          "src": "assets/projects/dept-expo-card.jpg",
+          "alt": "2025 신구 EXPO 미디어콘텐츠과 홍보 카드뉴스 표지(2025.10.22~10.24)",
+          "width": 600,
+          "height": 600,
+          "caption": "2025 신구 EXPO 홍보 카드뉴스 표지"
+        },
+        {
+          "src": "assets/projects/dept-reel-1.jpg",
+          "alt": "학과 릴스 「올해 미콘과 학생회」 표지: 일러스트 캐릭터가 계단을 오르는 장면",
+          "width": 562,
+          "height": 996,
+          "caption": "릴스 「올해 미콘과 학생회」 · Premiere Pro 편집 · 1,677회"
+        }
+      ],
+      "contentStatus": "from_portfolio_2026_11",
+      "sourceNote": "에이피알 국내 콘텐츠 마케팅 포트폴리오 4쪽·이력서(2026.11.20 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04). 두 번째 릴스 표지는 학생 얼굴이 나와 싣지 않음"
     }
   ]
 };

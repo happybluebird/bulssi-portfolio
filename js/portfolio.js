@@ -1054,19 +1054,6 @@
       link && el('div', null, [el('dt', null, '링크'), el('dd', null, el('a', { href: link, target: '_blank', rel: 'noopener' }, [text(p.linkLabel) || '프로젝트 보기', icon('up-right')]))])
     ]);
 
-    // 핵심 결과: 데이터에 적힌 확인된 수치만, 숫자 애니메이션 없이
-    var metricList = list(p.metrics).filter(function (m) { return m && text(m.value); });
-    var metrics = metricList.length > 0 && el('section', { class: 'metrics', 'aria-label': '핵심 결과' }, [
-      el('ul', { class: 'metrics-list' }, metricList.map(function (m) {
-        return el('li', { class: 'metric' }, [
-          text(m.label) && el('span', { class: 'metric-label' }, m.label),
-          el('strong', { class: 'metric-value' }, m.value),
-          text(m.note) && el('span', { class: 'metric-note' }, m.note)
-        ]);
-      })),
-      text(p.metricsNote) && el('p', { class: 'metrics-note' }, p.metricsNote)
-    ]);
-
     // 구성 지도: 네 단계가 블록으로 이어지고, 정리된 단계와 보완할 단계를 구분 (수치는 쓰지 않음)
     var map = el('nav', { class: 'story-map', 'aria-label': '이 프로젝트의 구성' }, el('ol', null, sections.map(function (x, i) {
       return el('li', { style: '--i:' + i }, el('a', { class: 'step' + (x.filled ? '' : ' is-pending'), href: '#' + x.s.id }, [
@@ -1076,6 +1063,33 @@
         !x.filled && el('span', { class: 'step-state' }, '보완 예정')
       ]));
     })));
+
+    // 왼쪽 칸(2026-12-09, DESIGN.md 3절): 문제 = 기획 의도 · 판단 근거 = 근거 수치 · 설계·실행 = 사용한 기술 · 결과·한계 = 결과 수치
+    // 데이터가 없으면 그 구간의 이름표 줄(label)을 '살펴본 것' · '한 일' 목록으로 대신함 (새 내용을 만들지 않음)
+    function numList(items, note) {
+      var xs = list(items).filter(function (m) { return m && text(m.value); });
+      if (!xs.length) return null;
+      return [el('ul', { class: 'aside-nums' }, xs.map(function (m) {
+        return el('li', null, [el('strong', null, m.value), text(m.label) && el('span', null, m.label), text(m.note) && el('span', { class: 'aside-note' }, m.note)]);
+      })), text(note) && el('p', { class: 'aside-src' }, note)];
+    }
+    function labelList(items) {
+      var ls = list(items).filter(function (b) { return b && typeof b === 'object' && text(b.label); }).map(function (b) { return b.label; });
+      return ls.length ? el('ul', { class: 'aside-list' }, ls.map(function (l) { return el('li', null, l); })) : null;
+    }
+    function aside(id) {
+      var k = null, body = null;
+      if (id === 'problem' && text(p.intent)) { k = '기획 의도'; body = el('p', { class: 'aside-intent' }, p.intent); }
+      else if (id === 'judgment') {
+        body = numList(p.basis, p.basisNote); k = '근거 수치';
+        if (!body) { body = labelList(p.judgmentEvidence); k = '살펴본 것'; }
+      } else if (id === 'build') {
+        var tools = paras(p.tools);
+        if (tools.length) { k = '사용한 기술 · 도구'; body = el('p', { class: 'aside-chips' }, tools.map(function (x) { return el('span', { class: 'me-chip' }, x); })); }
+        else { body = labelList(p.approach); k = '한 일'; }
+      } else if (id === 'result') { body = numList(p.metrics, p.metricsNote); k = '결과 수치'; }
+      return body ? el('div', { class: 'story-aside' }, [el('p', { class: 'aside-k' }, k), body]) : null;
+    }
 
     var story = el('div', { class: 'story' }, sections.map(function (x, i) {
       var body = el('div', { class: 'story-body' + (x.node ? ' is-wide' : '') });
@@ -1088,7 +1102,7 @@
       if (x.learned.length) body.append(el('div', { class: 'learned' }, [el('p', { class: 'learned-k' }, '배운 점'), renderBlocks(x.learned)]));
       if (!x.filled) body.append(el('p', { class: 'pending' }, [el('span', { class: 'pending-tag' }, '보완 예정'), el('span', null, x.s.pending(p))]));
       return el('section', { class: 'story-section', id: x.s.id, 'aria-labelledby': x.s.id + '-title' }, [
-        el('div', { class: 'story-head' }, [el('span', { class: 'story-no' }, pad(i + 1)), el('h2', { id: x.s.id + '-title' }, x.s.name)]),
+        el('div', { class: 'story-head' }, [el('span', { class: 'story-no' }, pad(i + 1)), el('h2', { id: x.s.id + '-title' }, x.s.name), aside(x.s.id)]),
         body
       ]);
     }));
@@ -1106,7 +1120,6 @@
       subcover,
       el('div', { class: 'project-body', id: 'project-body', tabindex: '-1' }, [
         facts,
-        metrics,
         isDraft && el('p', { class: 'draft-note' }, '이 페이지의 설명은 정리 중인 초안입니다. 담당 역할과 결과는 자료를 확인한 뒤 추가합니다.'),
         map,
         story,

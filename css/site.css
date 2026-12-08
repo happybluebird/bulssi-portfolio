@@ -1889,3 +1889,25 @@ a.pf-award-t:hover { color: var(--accent-ink); }
 @media (max-width: 420px) {
   .brand { gap: 0; font-size: 0; }   /* 좁은 화면에서는 불씨 마크만 보임 (이름 글자는 화면 낭독기에 그대로 읽힘) */
 }
+
+
+/* ---------- 상세 왼쪽 칸 (2026-12-09, DESIGN.md 3절): 기획 의도 · 근거 수치 · 사용한 기술 · 결과 수치 ---------- */
+.story-head { align-self: start; position: sticky; top: 96px; }   /* 오른쪽 본문을 읽는 동안 따라 내려옴 */
+.story-aside { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.aside-k { margin: 0 0 10px; font-size: 12px; letter-spacing: .12em; color: var(--accent-ink); }
+.aside-intent { margin: 0; font-size: 16px; line-height: 1.75; color: var(--text); word-break: keep-all; }
+.aside-nums { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.aside-nums li { display: flex; flex-direction: column; gap: 2px; }
+.aside-nums strong { font-size: clamp(20px, 1.9vw, 26px); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--text); }
+.aside-nums span { font-size: 13px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.aside-nums .aside-note { font-size: 12px; }
+.aside-src { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.aside-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.aside-chips .me-chip { font-size: 13px; padding: 3px 10px; }
+.aside-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.aside-list li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.5; }
+.aside-list li::before { content: ''; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 1px; background: var(--accent); }
+@media (max-width: 900px) {
+  .story-head { position: static; }
+  .story-aside { margin-top: 14px; }
+}

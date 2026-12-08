@@ -150,7 +150,32 @@ window.BULSSI_PROJECTS = {
         "webm": "assets/projects/space-demo.webm",
         "poster": "assets/projects/space-demo-poster.jpg",
         "url": "cosmoslib.com"
-      }
+      },
+      "intent": "영어로 된 NASA·ESA 공개 자료를 생일 날짜로 찾아보는 한국어 서비스. 우주를 좋아하는 일반인이 들어올 이유를 ‘내가 태어난 날’로 만들었습니다.",
+      "basis": [
+        {
+          "value": "64%",
+          "label": "홈 입력란 사용"
+        },
+        {
+          "value": "51%",
+          "label": "생일 제출"
+        },
+        {
+          "value": "약 4%",
+          "label": "첫 주 재방문율"
+        }
+      ],
+      "basisNote": "GA4·서버 기록 9.1~10.21 · 국내 99명",
+      "tools": [
+        "React",
+        "Vite",
+        "Supabase",
+        "Claude API",
+        "GA4",
+        "Claude Code",
+        "Antigravity"
+      ]
     },
     {
       "id": "ocm",
@@ -412,6 +437,30 @@ window.BULSSI_PROJECTS = {
           "label": "퍼짐과 행동은 따로 본다",
           "text": "도달이 가장 큰 편의 DM 비율이 가장 낮았음"
         }
+      ],
+      "intent": "2020년 시즌2 이후 멈췄던 대회를 알릴 채널로 공식 인스타그램을 열고, 시청자 목표를 시간대 데이터로 다시 세웠습니다.",
+      "basis": [
+        {
+          "value": "600 → 8,000명",
+          "label": "같은 금요일 14시 → 22시 시청자"
+        },
+        {
+          "value": "300명",
+          "label": "기존 목표: 평균 시청자(S2 대비 +70%)"
+        },
+        {
+          "value": "60% · 50%",
+          "label": "새 목표: 드래프트 · 본대회 카테고리 점유율"
+        }
+      ],
+      "basisNote": "치지직 오버워치 카테고리 · 2026.9.9~9.13 직접 수집",
+      "tools": [
+        "Meta Business Suite",
+        "Littly 자동 DM",
+        "ChatGPT · Manus",
+        "Higgsfield",
+        "Claude Code",
+        "Figma"
       ]
     },
     {
@@ -479,7 +528,8 @@ window.BULSSI_PROJECTS = {
         "src": "assets/projects/outback-board-08.jpg",
         "alt": "아웃백 8월 팀 프로모션 국내 여행 보드게임 판",
         "width": 533,
-        "height": 319
+        "height": 319,
+        "showInDetail": false
       },
       "detailImages": [
         {
@@ -781,7 +831,22 @@ window.BULSSI_PROJECTS = {
             }
           ]
         }
-      }
+      },
+      "intent": "분기 매출 목표 달성이 어려워 보이던 시기, 메뉴 가격은 그대로 두고 홀 직원 전체가 메뉴를 권할 이유를 팀 경쟁으로 만들었습니다.",
+      "basis": [
+        {
+          "value": "37,000원",
+          "label": "도입 전 객단가"
+        },
+        {
+          "value": "48명 · 4팀",
+          "label": "참여한 홀 직원"
+        }
+      ],
+      "basisNote": "하스필 야시장 2024.05~07",
+      "tools": [
+        "POS 매출 데이터"
+      ]
     },
     {
       "id": "blog",
@@ -928,7 +993,24 @@ window.BULSSI_PROJECTS = {
           "label": "공연 글 병행",
           "note": "08.23~10.27"
         }
-      }
+      },
+      "intent": "음악 주제와 톤은 지키면서 검색되는 글을 더해, 애드포스트 재검수 전에 하루 평균 조회 100회를 넘기려 했습니다.",
+      "basis": [
+        {
+          "value": "1회 vs 260회",
+          "label": "검색 1위 에세이 vs 공연 예매 글 하루 조회"
+        },
+        {
+          "value": "17~18회",
+          "label": "에세이 132편을 합친 하루 조회(8/28)"
+        }
+      ],
+      "basisNote": "네이버 크리에이터 어드바이저",
+      "tools": [
+        "네이버 크리에이터 어드바이저",
+        "네이버 자동완성 키워드",
+        "AI 에이전트 예약 발행"
+      ]
     },
     {
       "id": "oztrip",
@@ -1054,7 +1136,25 @@ window.BULSSI_PROJECTS = {
           "note": "자동 확장 시 100%"
         }
       ],
-      "metricsNote": "서식4 기획서(2026.09.24) 기준 · 데이터 기간 2025.09~2026.08"
+      "metricsNote": "서식4 기획서(2026.09.24) 기준 · 데이터 기간 2025.09~2026.08",
+      "intent": "60대가 장거리 패키지 대신 수도권 근교를 고를 수 있게, 선택 경로와 실행 장벽을 줄이는 추천 서비스를 기획했습니다.",
+      "basis": [
+        {
+          "value": "1곳",
+          "label": "60대 이상 · 20대 핫플레이스 TOP10 중 겹친 곳"
+        },
+        {
+          "value": "23.1% vs 41.5%",
+          "label": "인기관광지 TOP30 5년 유지율 (60대 이상 vs 20대)"
+        }
+      ],
+      "basisNote": "한국관광 데이터랩",
+      "tools": [
+        "한국관광 데이터랩",
+        "TourAPI",
+        "XGBoost",
+        "Netlify"
+      ]
     },
     {
       "id": "draft",
@@ -1155,6 +1255,28 @@ window.BULSSI_PROJECTS = {
           "label": "한계",
           "text": "여러 팀장이 서로 다른 기기로 동시에 들어오는 리허설은 아직 하지 않았고, 실제 드래프트에 쓴 기록은 확인되지 않았습니다. 화면은 약 1초 간격으로 맞추는 방식이라 즉시 반영을 보장하지 않습니다."
         }
+      ],
+      "intent": "팀장 6명이 각자 접속해 선수 24명을 직접 경매하고, 방송 화면 한 장에 팀·경매·시간 정보를 담는 도구를 기획했습니다.",
+      "basis": [
+        {
+          "value": "10초",
+          "label": "블라인드 입찰 후 동시 공개"
+        },
+        {
+          "value": "90초",
+          "label": "자기소개·질의응답 (기획서 20~30초)"
+        },
+        {
+          "value": "1920×1080",
+          "label": "스크롤 없는 방송 화면"
+        }
+      ],
+      "tools": [
+        "React",
+        "TypeScript",
+        "Vinext",
+        "Cloudflare Workers · D1 · R2",
+        "ChatGPT Sites"
       ]
     },
     {
@@ -1232,7 +1354,25 @@ window.BULSSI_PROJECTS = {
         "webm": "assets/projects/cardnews-demo.webm",
         "poster": "assets/projects/cardnews-demo-poster.jpg",
         "url": "OCM_Ver · factory.py"
-      }
+      },
+      "intent": "판단과 승인은 사람이, 반복은 스크립트가 맡도록 OCM 카드뉴스 제작을 7단계로 나눴습니다.",
+      "basis": [
+        {
+          "value": "7단계",
+          "label": "재료 수집 → 원고 → 빌드 → Figma → 검수 → 게시 승인 → 성과 분석"
+        },
+        {
+          "value": "4단계",
+          "label": "자동화한 단계"
+        }
+      ],
+      "tools": [
+        "Claude Code",
+        "Python",
+        "Figma",
+        "Notion",
+        "Higgsfield"
+      ]
     },
     {
       "id": "school",
@@ -1326,7 +1466,30 @@ window.BULSSI_PROJECTS = {
         "webm": "assets/projects/school-demo.webm",
         "poster": "assets/projects/school-demo-poster.jpg",
         "url": "schoolzone-dashboard · Streamlit"
-      }
+      },
+      "intent": "스쿨존마다 다른 안전시설과 도로 구조를 근거로, 어느 곳부터 시설을 보강할지 고르는 사고 위험도 예측 모델을 만들었습니다.",
+      "basis": [
+        {
+          "value": "2,932 → 142곳",
+          "label": "경기도 → 성남시 스쿨존"
+        },
+        {
+          "value": "173 → 195건",
+          "label": "사고 반경 200m → 300m"
+        },
+        {
+          "value": "54 → 62건",
+          "label": "깨진 사고 유형을 바로잡은 뒤"
+        }
+      ],
+      "tools": [
+        "Python",
+        "Azure Custom Vision",
+        "Azure Machine Learning",
+        "SHAP",
+        "Folium",
+        "Streamlit"
+      ]
     },
     {
       "id": "moving",
@@ -1416,7 +1579,16 @@ window.BULSSI_PROJECTS = {
           "note": "6팀 중"
         }
       ],
-      "metricsNote": "팀 결과"
+      "metricsNote": "팀 결과",
+      "intent": "자취·가족, 월세·전세 같은 조건마다 다른 이사 행정을 법적 기한 순으로 알려 주는 앱을 기획했습니다.",
+      "tools": [
+        "React Native (Expo)",
+        "Azure OpenAI (GPT-4o)",
+        "Azure Document Intelligence",
+        "Azure AI Search",
+        "Figma",
+        "Stitch"
+      ]
     },
     {
       "id": "mindpalace",
@@ -1529,7 +1701,26 @@ window.BULSSI_PROJECTS = {
         "webm": "assets/projects/palace-live.webm",
         "poster": "assets/projects/palace-live-poster.jpg",
         "url": "phreno0.github.io · 기억의 궁전"
-      }
+      },
+      "intent": "기억의 궁전(장소법)의 분류 · 단서화 · 배치를 AI가 맡아, 학습 PDF를 3D 공간에서 걸으며 외우게 하는 서비스입니다.",
+      "basis": [
+        {
+          "value": "26 → 62개",
+          "label": "6주 훈련 뒤 무작위 단어 회상 (Dresler et al., Neuron 2017)"
+        },
+        {
+          "value": "5~6원 · 13~15원",
+          "label": "목차 추출 비용: 교안 · 국사"
+        }
+      ],
+      "tools": [
+        "GraphRAG",
+        "Azure",
+        "gpt-4.1-mini",
+        "VWorld 3D 지도",
+        "TTS · STT",
+        "HRTF 3D 오디오"
+      ]
     },
     {
       "id": "gamdong",
@@ -1590,7 +1781,8 @@ window.BULSSI_PROJECTS = {
       },
       "detailImages": [],
       "contentStatus": "from_portfolio_2026_11",
-      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04)"
+      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04)",
+      "intent": "학과가 해마다 축제에서 나눠 주는 잡지를, 새로운 것을 직접 경험하기 좋아하는 학생에게 맞춰 기획했습니다."
     },
     {
       "id": "tmde",
@@ -1671,7 +1863,17 @@ window.BULSSI_PROJECTS = {
         }
       ],
       "contentStatus": "from_portfolio_2026_11",
-      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04)"
+      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04)",
+      "intent": "2025년 상반기 미디어 트렌드를 한 권으로 보려는 독자를 위한 잡지에서 과학 분야 원고와 레이아웃을 맡았습니다.",
+      "basis": [
+        {
+          "value": "10개 → 4개",
+          "label": "과학 미디어 이슈 중 대표 주제"
+        }
+      ],
+      "tools": [
+        "InDesign"
+      ]
     },
     {
       "id": "osaek",
@@ -1714,7 +1916,8 @@ window.BULSSI_PROJECTS = {
         "symbol": "book"
       },
       "contentStatus": "from_portfolio_2026_11",
-      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04) · 작업 이미지 없음"
+      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04) · 작업 이미지 없음",
+      "intent": "서울에서 어느 공원에 갈지 고민하는 사람을 위해 공원 5곳을 직접 다녀와 소개했습니다."
     },
     {
       "id": "deptsns",
@@ -1782,7 +1985,12 @@ window.BULSSI_PROJECTS = {
         }
       ],
       "contentStatus": "from_portfolio_2026_11",
-      "sourceNote": "에이피알 국내 콘텐츠 마케팅 포트폴리오 4쪽·이력서(2026.11.20 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04). 두 번째 릴스 표지는 학생 얼굴이 나와 싣지 않음"
+      "sourceNote": "에이피알 국내 콘텐츠 마케팅 포트폴리오 4쪽·이력서(2026.11.20 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04). 두 번째 릴스 표지는 학생 얼굴이 나와 싣지 않음",
+      "intent": "학과 소식과 2025 신구 EXPO를 학생들에게 알리는 카드뉴스와 릴스를 만들었습니다.",
+      "tools": [
+        "Premiere Pro",
+        "인스타그램 인사이트"
+      ]
     }
   ]
 };

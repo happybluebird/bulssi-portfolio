@@ -237,6 +237,9 @@
     if (!canvas || !canvas.getContext || reduceMQ.matches) return;
     var ctx = canvas.getContext('2d');
     var W = 0, H = 0, gap = 22, cols = 0, rows = 0, jitter = [], queued = false;
+    // 띠가 닿는 바탕색. 기본은 크림(246,242,235), 테마 시안은 :root 의 --dawn-end: "r, g, b" 로 바꿈
+    var END = (getComputedStyle(document.documentElement).getPropertyValue('--dawn-end') || '').split(',').map(Number);
+    if (END.length !== 3 || END.some(isNaN)) END = [246, 242, 235];
 
     function hash(i, j) { var x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); }
     function vnoise(x, y) {   // 부드러운 값 잡음: 온기의 앞선이 반듯하지 않게
@@ -277,7 +280,7 @@
           var base = 0.1 * sm(0, 0.3, yb) * (1 - warm);
           var rad = 1.1 + 2.2 * warm + (gap * 0.76 - 3.3) * grow;
           var cr = 243 + (240 - 243) * warm, cg = 237 + (150 - 237) * warm, cb = 228 + (88 - 228) * warm;   // 옅은 점 → 주황
-          cr += (246 - cr) * cream; cg += (242 - cg) * cream; cb += (235 - cb) * cream;                      // → 크림
+          cr += (END[0] - cr) * cream; cg += (END[1] - cg) * cream; cb += (END[2] - cb) * cream;             // → 크림 (테마가 --dawn-end 로 바꿀 수 있음)
           var alpha = base + (0.9 - base) * warm;
           alpha += (1 - alpha) * grow;
           var edge = sm(0, 0.16, yb);           // 띠 윗단: 주황 단계는 흐리게 시작해 반듯한 줄이 생기지 않게
@@ -294,6 +297,7 @@
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', function () { requestAnimationFrame(resize); });
     resize();
+    box.style.background = 'none';   // 이제 캔버스가 남색까지 칠함. 띠 배경을 남기면 아래 경계에 1px 줄이 비침
   }
 
   /* ---------- 연락처: 제공된 정보가 있을 때만 채움 ---------- */
@@ -780,7 +784,10 @@
     return append(card, [
       media,
       el('div', { class: 'card-body' }, [
-        cats.length > 0 && el('p', { class: 'card-cats' }, cats.join(' · ')),
+        // 분야마다 따로 감싸 둠(data-cat): 기본 화면은 '서비스 기획 · 마케팅' 글자 그대로, 테마는 분야별 색 배지로
+        cats.length > 0 && el('p', { class: 'card-cats' }, cats.map(function (c, k) {
+          return [k > 0 && el('span', { class: 'card-cat-sep' }, ' · '), el('span', { class: 'card-cat', 'data-cat': c }, c)];
+        })),
         el(headingTag, { class: 'card-title' }, el('a', { class: 'card-link', href: detailHref(p.id) }, p.name)),
         problem && el('p', { class: 'card-problem' }, problem),
         role && el('p', { class: 'card-role' }, [el('span', { class: 'k' }, '역할'), role])
@@ -814,7 +821,7 @@
     groups.forEach(function (g, gi) {
       var hid = 'toc-group-' + (gi + 1);
       append(root, el('section', { class: 'toc-group', 'aria-labelledby': g.title ? hid : null }, [
-        g.title && el('div', { class: 'toc-group-head' }, [
+        g.title && el('div', { class: 'toc-group-head', 'data-cat': g.title.split(' · ')[0] }, [
           el('h3', { id: hid }, g.title),
           el('span', { class: 'toc-group-n' }, g.items.length + '개')
         ]),
@@ -1048,7 +1055,9 @@
     ]);
 
     var facts = el('dl', { class: 'facts' }, [
-      cats.length > 0 && el('div', null, [el('dt', null, '분야'), el('dd', null, cats.join(' · '))]),
+      cats.length > 0 && el('div', null, [el('dt', null, '분야'), el('dd', { class: 'card-cats' }, cats.map(function (c, k) {
+        return [k > 0 && el('span', { class: 'card-cat-sep' }, ' · '), el('span', { class: 'card-cat', 'data-cat': c }, c)];
+      }))]),
       period && el('div', null, [el('dt', null, '기간'), el('dd', null, period)]),
       role && el('div', null, [el('dt', null, '역할'), el('dd', null, role)]),
       link && el('div', null, [el('dt', null, '링크'), el('dd', null, el('a', { href: link, target: '_blank', rel: 'noopener' }, [text(p.linkLabel) || '프로젝트 보기', icon('up-right')]))])

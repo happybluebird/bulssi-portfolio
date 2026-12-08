@@ -1,0 +1,158 @@
+/* 기업 DESIGN.md 'Mistral AI' 테마 (2026-12-09 적용). 첫 화면은 02 PROFILE 부터 아래(이력 · 프로젝트 · 엔딩 · 연락처 · 바닥),
+   상세 페이지는 소표지 아래 본문에만. 표지 · 01 ABOUT · 상세 소표지(불씨 · 남색)는 그대로. html.theme-mistral 일 때 적용(index · project).
+   출처: VoltAgent/awesome-design-md design-md/mistral.ai/DESIGN.md — 주황 #fa520f · 모서리(버튼 8 · 카드 12) · 배지.
+   사용자 요청으로 뺀 것: 바닥 노을 띠, 크림(누런) 바탕 → 흰 바탕. 더한 것: 자간 -0.025em, 분야별 온도 다른 배지.
+   글꼴은 불씨 규칙(고딕만)에 따라 Pretendard 유지 (Mistral 의 세리프 제목은 쓰지 않음). 규칙 요약은 루트 DESIGN.md */
+
+html.theme-mistral {
+  --dawn-end: 255, 255, 255;   /* 자기소개 → 이력 전환 띠가 흰 바탕으로 이어지게 */
+  --m-primary: #fa520f;
+  --m-primary-deep: #cc3a05;
+  --m-s500: #ffb83e;
+  --m-s700: #ffa110;
+  --m-s800: #ff8105;
+  --m-yellow: #ffd900;
+  --m-cream: #fff8e0;
+  --m-cream-light: #fffaeb;
+  --m-cream-deeper: #fff0c2;
+  --m-beige: #e6d5a8;
+  --m-ink: #1f1f1f;
+  --m-slate: #4a4a4a;
+  --m-steel: #6a6a6a;
+  --m-hair: #e5e5e5;
+  --m-hair-soft: #ededed;
+}
+html.theme-mistral body,
+html.theme-mistral .portfolio { background: #fff; }
+
+/* 머리말: 밝은 구간에서는 흰 바탕 */
+html.theme-mistral.is-light .site-header,
+html.theme-mistral .is-light .site-header { --h-bg: rgba(255, 255, 255, .94); background: linear-gradient(to bottom, var(--h-bg) 72%, rgba(255, 255, 255, 0)); }
+html.theme-mistral.hdr-split .site-header {
+  background: linear-gradient(to bottom, rgba(1, 5, 20, .96) 0, rgba(1, 5, 20, .96) var(--hdr-split), rgba(255, 255, 255, .94) var(--hdr-split), rgba(255, 255, 255, .94) 72%, rgba(255, 255, 255, 0));
+}
+
+/* 02 이후 구간의 색 토큰을 Mistral 로 */
+.theme-mistral #history, .theme-mistral #projects, .theme-mistral #thanks, .theme-mistral #contact, .theme-mistral .site-footer,
+.theme-mistral .project-body, .theme-mistral .back-link {
+  --accent: var(--m-primary);
+  --accent-ink: var(--m-primary-deep);
+  --text: var(--m-ink);
+  --muted: var(--m-steel);
+  --line: var(--m-hair-soft);
+  --line-strong: var(--m-hair);
+  --paper-2: #f5f5f5;
+  --surface: var(--m-hair);
+  --bg: #fff;
+  color: var(--m-ink);
+}
+
+/* 구간 머리: 주황 작은 대문자 + 36px 제목 */
+.theme-mistral #history .section-label, .theme-mistral #projects .section-label, .theme-mistral #thanks .section-label, .theme-mistral #contact .section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--m-primary);
+}
+.theme-mistral #history h2, .theme-mistral #projects > h2, .theme-mistral #contact h2 { font-size: 36px; font-weight: 500; letter-spacing: -.5px; line-height: 1.2; }
+
+/* 버튼: 둥근 알약 → 모서리 8px 주황 버튼 (Mistral: 알약 버튼 금지) */
+.theme-mistral #projects .pill-link, .theme-mistral #thanks .pill-link, .theme-mistral #contact .pill-link {
+  min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--m-primary); color: #fff; font-size: 14px;
+}
+.theme-mistral #projects .pill-link:hover, .theme-mistral #thanks .pill-link:hover, .theme-mistral #contact .pill-link:hover { background: var(--m-primary-deep); color: #fff; }
+
+/* ---------- 02 PROFILE ---------- */
+.theme-mistral .pf-stats { border-top: 1px solid var(--m-hair); border-bottom: 1px solid var(--m-hair); }
+.theme-mistral .pf-stats li { padding: 32px 24px 28px 0; }
+.theme-mistral .pf-stats li + li { padding-left: 24px; border-left-color: var(--m-hair); }
+.theme-mistral .pf-stat-v { font-weight: 500; letter-spacing: -1px; }
+.theme-mistral .pf-stat-k { font-weight: 500; color: var(--m-ink); }
+.theme-mistral .pf-head { border-bottom-color: var(--m-hair); }
+.theme-mistral .pf-head-k { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--m-primary); }
+.theme-mistral .pf-bar:not(.is-planned):not(.is-year) { background: var(--m-ink); }
+.theme-mistral .pf-bar.is-ongoing { background: linear-gradient(90deg, var(--m-ink) 0%, var(--m-ink) 30%, var(--m-primary) 70%, var(--m-s700) 100%); }
+.theme-mistral .pf-bar.is-year { background: repeating-linear-gradient(135deg, #cfcfcf 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 1px #cfcfcf; }
+.theme-mistral .pf-now { border-left-color: var(--m-primary); }
+.theme-mistral .pf-now-k { color: var(--m-primary-deep); }
+.theme-mistral .pf-mark, .theme-mistral .pf-award-no { background: var(--m-primary); color: #fff; }
+.theme-mistral .pf-ember { background: #fff3c4; box-shadow: 0 0 0 3px rgba(255, 161, 16, .35), 0 0 16px 4px rgba(250, 82, 15, .45); }
+/* 흰 카드 (card-base) — 크림(누런 바탕)은 읽기 불편하다는 의견으로 흰색 */
+.theme-mistral .pf-card { padding: 32px; border: 1px solid var(--m-hair); border-radius: 12px; background: #fff; }
+.theme-mistral .pf-card h3 { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--m-primary-deep); }
+/* 툴 배지: 무채색 */
+.theme-mistral .me-chip { padding: 4px 10px; border-radius: 9999px; background: #f3f3f3; font-size: 13px; font-weight: 500; color: var(--m-ink); }
+
+/* ---------- 03 PROJECTS: 흰 카드 + 옅은 테두리, 올리면 살짝 뜸 ---------- */
+.theme-mistral .toc-group-head h3 { font-weight: 500; }
+.theme-mistral .toc-group-desc, .theme-mistral .card-problem { color: var(--m-slate); }
+.theme-mistral .card {
+  padding: 10px 10px 22px;
+  border: 1px solid var(--m-hair-soft);
+  border-radius: 12px;
+  background: #fff;
+  transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+.theme-mistral .card:hover { border-color: var(--m-hair); box-shadow: rgba(0, 0, 0, .06) 0 8px 24px; transform: translateY(-2px); }
+.theme-mistral .card:hover .card-title { text-decoration: none; }
+.theme-mistral .card-media { border-radius: 8px; background: #f5f5f5; }
+.theme-mistral .card-body { padding: 18px 10px 0; }
+/* 분야 배지: 같은 노을 계열 안에서 온도만 다르게 — 마케팅(가장 뜨거운 주황) → 서비스 기획(주황) → UI/UX(노랑) → 출판(가장 차분한 모래색) */
+.theme-mistral [data-cat] { --cat-bg: #f3f3f3; --cat-ink: #4a4a4a; --cat-dot: #8a8a8a; }
+.theme-mistral [data-cat="마케팅"] { --cat-bg: #ffd9cc; --cat-ink: #a3290a; --cat-dot: #f0461a; }
+.theme-mistral [data-cat="서비스 기획"] { --cat-bg: #ffead0; --cat-ink: #94480a; --cat-dot: #ff8105; }
+.theme-mistral [data-cat="UI/UX"] { --cat-bg: #fff2c4; --cat-ink: #765600; --cat-dot: #f2b230; }
+.theme-mistral [data-cat="출판"] { --cat-bg: #f1ede5; --cat-ink: #5e5547; --cat-dot: #b9a785; }
+.theme-mistral .card-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.theme-mistral .card-cat-sep { display: none; }
+.theme-mistral .card-cat { padding: 4px 10px; border-radius: 9999px; background: var(--cat-bg); font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--cat-ink); }
+.theme-mistral .toc-group-head[data-cat] h3::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 3px; background: var(--cat-dot); vertical-align: .12em; }
+.theme-mistral .card-title { font-weight: 500; }
+.theme-mistral .toc-note { border-color: var(--m-hair); border-radius: 12px; background: #fff; color: var(--m-slate); }
+
+/* ---------- 04 THANK YOU: 흰 판 + 옅은 테두리 ---------- */
+.theme-mistral #thanks {
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  margin: 0 auto 96px;
+  padding: 64px;
+  border: 1px solid var(--m-hair);
+  border-radius: 12px;
+  background: #fff;
+}
+.theme-mistral .ending-line { font-weight: 600; }
+.theme-mistral .ending-line em, .theme-mistral .ending-block .ending-block-k, .theme-mistral .ending-kicker { color: var(--m-primary-deep); }
+.theme-mistral .ending-proof li { border-top-color: var(--m-hair); }
+
+/* ---------- 05 CONTACT ---------- */
+.theme-mistral .contact-list a { border-bottom-color: var(--m-hair); }
+.theme-mistral .contact-list a:hover { border-color: var(--m-primary); color: var(--m-primary-deep); }
+
+/* ---------- 바닥: 노을 띠는 뺌(사용자 요청). 흰 바탕 + 위 얇은 선 ---------- */
+.theme-mistral .site-footer { border-top-color: var(--m-hair); color: var(--m-steel); }
+
+/* ---------- 읽기: 흰 바탕 + 자간 -25 (-0.025em). 따로 자간을 정한 작은 대문자 이름표 등은 그대로 ---------- */
+/* :where 로 우선순위 0 → 자간을 따로 정한 이름표·제목 규칙은 그대로 두고, 나머지 글자는 각자 글자 크기의 -0.025em */
+:where(.theme-mistral) :where(#history, #projects, #thanks, #contact, .project-body) :where(*) { letter-spacing: -0.025em; }
+
+/* ---------- 프로젝트 상세 (project.html): 소표지(남색 판)는 그대로, 아래 본문만 ---------- */
+.theme-mistral .project-page { background: #fff; }
+.theme-mistral .facts dt, .theme-mistral .story-no, .theme-mistral .aside-k, .theme-mistral .learned-k { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--m-primary); }
+.theme-mistral .facts .card-cats { margin: 0; }
+.theme-mistral .story-head h2 { font-weight: 500; }
+.theme-mistral .story-aside { border-top-color: var(--m-hair); }
+.theme-mistral .aside-nums strong { font-weight: 600; }
+.theme-mistral .aside-list li::before { background: var(--m-primary); }
+.theme-mistral .story-rows { border-top-color: var(--m-hair); }
+.theme-mistral .story-rows > div { border-bottom-color: var(--m-hair); }
+.theme-mistral .story-rows dt { font-weight: 500; }
+.theme-mistral .story-section { border-top-color: var(--m-hair); }
+.theme-mistral .learned { border: 1px solid var(--m-hair); border-left: 2px solid var(--m-primary); border-radius: 0 12px 12px 0; background: #fff; }
+.theme-mistral .step { border-color: var(--m-hair); background: #fff; }
+.theme-mistral .step:hover { border-color: var(--m-primary); }
+.theme-mistral .step-mark { background: var(--m-primary); border-radius: 2px; }
+.theme-mistral .metric, .theme-mistral .pending { background: #f5f5f5; }
+.theme-mistral .pager .pill-link { min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--m-primary); color: #fff; font-size: 14px; }
+.theme-mistral .pager .pill-link:hover { background: var(--m-primary-deep); color: #fff; }
+.theme-mistral .pager-link:hover .pager-name { color: var(--m-primary-deep); }
+
+@media (max-width: 900px) {
+  .theme-mistral #thanks { max-width: none; margin: 0 var(--gutter) 64px; padding: 36px 24px; }
+  .theme-mistral .pf-card { padding: 24px; }
+}

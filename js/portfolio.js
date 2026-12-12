@@ -896,7 +896,9 @@
   }
 
   function figure(im, alt) {
-    var f = el('figure', { class: 'story-figure' + (text(im.video) ? ' is-video' : '') + (text(im.video) && im.height > im.width ? ' is-portrait' : '') });
+    // wide: true 또는 가로가 세로의 2.4배 이상(표·대시보드 띠)인 그림은 이미지 묶음에서도 한 줄을 다 씀
+    var wide = im.wide === true || (im.width && im.height && im.width / im.height >= 2.4);
+    var f = el('figure', { class: 'story-figure' + (text(im.video) ? ' is-video' : '') + (text(im.video) && im.height > im.width ? ' is-portrait' : '') + (wide ? ' is-wide' : '') });
     var media;
     if (text(im.video)) {
       // 시연 영상: 소리 없음, 직접 재생(controls). 설명은 aria-label 로
@@ -1117,7 +1119,11 @@
         var tools = paras(p.tools);
         if (tools.length) { k = '사용한 기술 · 도구'; body = el('p', { class: 'aside-chips' }, tools.map(function (x) { return el('span', { class: 'me-chip' }, x); })); }
         else { body = labelList(p.approach); k = '한 일'; }
-      } else if (id === 'result') { body = numList(p.metrics, p.metricsNote); k = '결과 수치'; }
+      } else if (id === 'result') {
+        body = numList(p.metrics, p.metricsNote); k = '결과 수치';
+        // 잰 수치가 없으면 그렇다고 분명히 적음 (예: 카드뉴스 자동화)
+        if (!body && text(p.resultNote)) body = el('p', { class: 'aside-intent' }, p.resultNote);
+      }
       return body ? el('div', { class: 'story-aside' }, [el('p', { class: 'aside-k' }, k), body]) : null;
     }
 

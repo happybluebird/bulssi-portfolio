@@ -1540,7 +1540,7 @@ html.hdr-split .site-header {
 .story-gallery .story-figure { margin: 0; }
 /* 시연 영상은 이미지 묶음 안에서도 한 줄을 다 씀 */
 .story-figure video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #0B0F1A; }
-.story-gallery .story-figure.is-video { grid-column: 1 / -1; }
+.story-gallery .story-figure.is-video, .story-gallery .story-figure.is-wide { grid-column: 1 / -1; }
 .story-figure figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
 .pager {

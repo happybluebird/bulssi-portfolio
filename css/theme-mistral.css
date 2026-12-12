@@ -107,6 +107,18 @@ html.theme-mistral.hdr-split .site-header {
 .theme-mistral .card-title { font-weight: 500; }
 .theme-mistral .toc-note { border-color: var(--m-hair); border-radius: 12px; background: #fff; color: var(--m-slate); }
 
+/* 마케팅(대표) 묶음: 2열 → 1열 (2026-12-12 사용자 요청). 카드 한 장이 한 줄 — 왼쪽 장면 3 : 오른쪽 글 2 */
+.theme-mistral .project-grid.is-featured { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.theme-mistral .project-grid.is-featured .card { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 32px; align-items: center; padding: 12px 32px 12px 12px; }
+.theme-mistral .project-grid.is-featured .card-body { padding: 8px 0; }
+.theme-mistral .project-grid.is-featured .card-title { font-size: 28px; }
+.theme-mistral .project-grid.is-featured .card-problem { font-size: 17px; }
+@media (max-width: 900px) {
+  .theme-mistral .project-grid.is-featured .card { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 22px; }
+  .theme-mistral .project-grid.is-featured .card-body { padding: 18px 10px 0; }
+  .theme-mistral .project-grid.is-featured .card-title { font-size: 22px; }
+}
+
 /* ---------- 04 THANK YOU: 흰 판 + 옅은 테두리 ---------- */
 .theme-mistral #thanks {
   max-width: calc(var(--max) - 2 * var(--gutter));

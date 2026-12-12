@@ -2721,9 +2721,7 @@ window.BULSSI_PROJECTS = {
           "text": "릴스 3개 중 2개를 Premiere Pro로 직접 편집: 「올해 미콘과 학생회」 · 「2025 미콘과 클립 랭킹 TOP5」"
         }
       ],
-      "outcome": [
-        "직접 편집한 릴스 2편 조회 1,677회 · 1,408회, 합계 3,085회(인스타그램 인사이트, 2026.11.20 기준)."
-      ],
+      "outcome": [],
       "metrics": [
         {
           "value": "11개",
@@ -2769,6 +2767,27 @@ window.BULSSI_PROJECTS = {
       "tools": [
         "Premiere Pro",
         "인스타그램 인사이트"
+      ],
+      "charts": [
+        {
+          "section": "result",
+          "type": "bars",
+          "title": "직접 편집한 릴스 2편, 조회 합계 3,085회",
+          "unit": "회",
+          "items": [
+            {
+              "label": "올해 미콘과 학생회",
+              "value": 1677,
+              "hi": true
+            },
+            {
+              "label": "클립 랭킹 TOP5",
+              "value": 1408,
+              "hi": true
+            }
+          ],
+          "note": "인스타그램 인사이트 · 2026.11.20 기준 · 「올해 미콘과 학생회」 · 「2025 미콘과 클립 랭킹 TOP5」"
+        }
       ]
     }
   ]

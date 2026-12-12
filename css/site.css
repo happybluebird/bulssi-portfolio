@@ -1911,3 +1911,64 @@ a.pf-award-t:hover { color: var(--accent-ink); }
   .story-head { position: static; }
   .story-aside { margin-top: 14px; }
 }
+
+/* ---------- 상세 그래프 (2026-12-12) — DESIGN.md 3-4절
+   강조 하나만 주황(--c-hi), 나머지 회색(--c-lo). 값 · 이름 글자는 글자색. 막대는 0에서 시작, 끝만 4px 둥글게.
+   카드 한 장 = 그래프 하나. 좁은 것(링 · 와플 · 기울기 등)은 두 장씩, 넓은 것(막대 · 깔때기 등)은 한 줄 전체. */
+.charts {
+  --c-hi: var(--m-primary, #fa520f);
+  --c-hi2: var(--m-primary-deep, #cc3a05);
+  --c-lo: #b8b8b8;
+  --c-track: #efefef;
+  --c-ink: var(--m-ink, #1f1f1f);
+  --c-sub: var(--m-steel, #6a6a6a);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+.chart { margin: 0; padding: 18px 20px 12px; border: 1px solid var(--m-hair, #e5e5e5); border-radius: 12px; background: #fff; min-width: 0; }
+.chart.is-wide { grid-column: 1 / -1; }
+.chart-title { margin: 0 0 14px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--c-ink); }
+.chart-svg { display: block; width: 100%; overflow: visible; }
+.chart-svg text { font-family: inherit; letter-spacing: -0.02em; }
+.chart-svg .ct-lab { font-size: 13px; fill: var(--c-ink); }
+.chart-svg .ct-val { font-size: 13px; font-weight: 600; fill: var(--c-ink); }
+.chart-svg .ct-sub { font-size: 12px; fill: var(--c-sub); }
+.chart-svg .ct-big { font-size: 24px; font-weight: 600; fill: var(--c-ink); }
+.chart-svg .ct-ring { font-size: 19px; font-weight: 600; fill: var(--c-ink); }
+.chart-svg .ct-in { font-size: 12px; font-weight: 600; fill: #fff; }
+.chart-svg .c-hi { fill: var(--c-hi); }
+.chart-svg .c-hi2 { fill: var(--c-hi2); }
+.chart-svg .c-lo { fill: var(--c-lo); }
+.chart-svg .c-track { fill: var(--c-track); }
+.chart-svg .c-shade-0 { fill: #fdb48f; }
+.chart-svg .c-shade-1 { fill: var(--c-hi); }
+.chart-svg .c-shade-2 { fill: #a8340a; }
+.chart-svg .c-ring { stroke: #fff; stroke-width: 2; }
+.chart-svg .c-hi-line { stroke: var(--c-hi); }
+.chart-svg .c-lo-line { stroke: var(--c-lo); }
+.chart-svg .c-track-line { stroke: var(--c-track); }
+.chart-svg .c-axis { stroke: #d6d6d6; stroke-width: 1; }
+.chart-svg .c-grid { stroke: #ececec; stroke-width: 1; }
+.chart-svg .c-ref { stroke: var(--c-sub); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart-svg [data-tip] { cursor: default; }
+.chart-svg [data-tip]:hover { opacity: .82; }
+.chart-note { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--c-sub); }
+.chart-table { margin-top: 6px; font-size: 12px; color: var(--c-sub); }
+.chart-table summary { cursor: pointer; width: max-content; padding: 2px 0; }
+.chart-table summary:hover { color: var(--c-ink); }
+.chart-table table { width: 100%; margin-top: 6px; border-collapse: collapse; }
+.chart-table th, .chart-table td { padding: 5px 0; border-top: 1px solid #f0f0f0; text-align: left; font-weight: 400; }
+.chart-table td { text-align: right; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.chart-tip {
+  position: fixed; z-index: 60; max-width: 260px; padding: 6px 10px; border-radius: 6px;
+  background: #1f1f1f; color: #fff; font-size: 12px; line-height: 1.4; pointer-events: none;
+  opacity: 0; transition: opacity .12s;
+}
+.chart-tip.is-on { opacity: 1; }
+@media (max-width: 720px) {
+  .charts { grid-template-columns: minmax(0, 1fr); }
+  .chart { padding: 16px 14px 10px; }
+}
+@media print { .chart-table { display: none; } }

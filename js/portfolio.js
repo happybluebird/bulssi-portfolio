@@ -1024,6 +1024,291 @@
     ]);
   }
 
+  /* ---------- 상세 그래프 (2026-12-12, DESIGN.md 3-4절) ----------
+     p.charts[{ section, type, title, note, ... }] → 그 구간 본문 맨 위에 그림. 데이터만 고치면 그림도 바뀜.
+     색: 강조 하나만 주황(c-hi), 나머지 회색(c-lo). 값 · 이름 글자는 글자색. 마우스를 올리면 값, '표로 보기'로 숫자 표.
+     형식: bars · funnel · columns · slope · waterfall · dumbbell · waffle · ring · bullet · goal · range · steps · dots · line · stack
+     폭에 맞춰 다시 그려서(ResizeObserver) 휴대폰에서도 글자 크기가 그대로 */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs, kids) {
+    var n = document.createElementNS(SVGNS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] != null && attrs[k] !== false) n.setAttribute(k, attrs[k]); });
+    [].concat(kids == null ? [] : kids).forEach(function (c) { if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c))); });
+    return n;
+  }
+  function num(v) { return typeof v === 'number' ? v.toLocaleString('ko-KR') : text(v); }
+  function shown(it, c) { return text(it.display) || (num(it.value) + (text(c.unit) || '')); }
+  var measureCtx = null;
+  function textW(s, px, bold) {
+    if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+    measureCtx.font = (bold ? '600 ' : '400 ') + px + 'px Pretendard, sans-serif';
+    return measureCtx.measureText(String(s)).width;
+  }
+  // 막대: 값 쪽 끝만 4px 둥글게, 기준선 쪽은 각지게
+  function hbar(x, y, w, h) {
+    if (w <= 0) return '';
+    var r = Math.min(4, w / 2, h / 2);
+    return 'M' + x + ',' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h - r) + 'Q' + (x + w) + ',' + (y + h) + ' ' + (x + w - r) + ',' + (y + h) + 'H' + x + 'Z';
+  }
+  function vbar(x, y, w, h) {
+    if (h <= 0) return '';
+    var r = Math.min(4, w / 2, h / 2);
+    return 'M' + x + ',' + (y + h) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + y + ' ' + (x + w) + ',' + (y + r) + 'V' + (y + h) + 'Z';
+  }
+  function T(x, y, s, cls, anchor) { return sv('text', { x: x, y: y, class: cls || 'ct-lab', 'text-anchor': anchor || null }, s); }
+  function labelCol(labels, W) { var m = 0; labels.forEach(function (l) { m = Math.max(m, textW(l, 13)); }); return Math.min(Math.ceil(m) + 12, Math.round(W * 0.42)); }
+
+  var DRAW = {
+    // 가로 막대: 항목끼리 크기 비교
+    bars: function (g, W, c) {
+      var it = list(c.items), lw = labelCol(it.map(function (i) { return i.label; }), W);
+      var vw = Math.max.apply(null, it.map(function (i) { return textW(shown(i, c), 13, true); })) + 10;
+      var max = c.max || Math.max.apply(null, it.map(function (i) { return i.value; })), bw = Math.max(40, W - lw - vw), row = 32, bh = 18;
+      it.forEach(function (i, k) {
+        var y = k * row + 4, w = Math.max(2, i.value / max * bw);
+        g.append(T(lw - 10, y + 13, i.label, 'ct-lab', 'end'),
+          sv('path', { d: hbar(lw, y, w, bh), class: i.hi ? 'c-hi' : 'c-lo', 'data-tip': i.label + ' · ' + shown(i, c) }),
+          T(lw + w + 6, y + 13, shown(i, c), 'ct-val'));
+      });
+      return it.length * row;
+    },
+    // 깔때기: 단계마다 줄어드는 값. 왼쪽 기준선에서 시작하는 막대로 (가운데 정렬은 값 글자와 떨어져 보임)
+    funnel: function (g, W, c) { return DRAW.bars(g, W, c); },
+    // 세로 막대: 날짜 · 주별 값
+    columns: function (g, W, c) {
+      var it = list(c.items), H = 184, top = 22, base = H - 24, n = it.length, slot = W / n, bw = Math.min(24, slot * 0.62);
+      var max = Math.max.apply(null, it.map(function (i) { return i.value; }));
+      var many = n > 6;
+      var fitLab = it.every(function (i) { return textW(i.label, 12) + 8 < slot; });
+      g.append(sv('line', { x1: 0, x2: W, y1: base + 0.5, y2: base + 0.5, class: 'c-axis' }));
+      it.forEach(function (i, k) {
+        var h = Math.max(2, i.value / max * (base - top)), x = k * slot + (slot - bw) / 2;
+        g.append(sv('path', { d: vbar(x, base - h, bw, h), class: i.hi ? 'c-hi' : 'c-lo', 'data-tip': i.label + ' · ' + shown(i, c) }));
+        if (!many || i.hi || i.value === max) g.append(T(x + bw / 2, base - h - 6, shown(i, c), 'ct-val', 'middle'));
+        if (fitLab || k % 2 === 0 || i.hi) g.append(T(x + bw / 2, base + 17, i.label, 'ct-sub', 'middle'));
+      });
+      return H;
+    },
+    // 기울기: 전과 후 두 값
+    slope: function (g, W, c) {
+      var a = c.from, b = c.to, H = 150, top = 26, bot = H - 30, x1 = Math.min(90, W * 0.24), x2 = W - Math.min(90, W * 0.24);
+      var lo = Math.min(a.value, b.value), hi = Math.max(a.value, b.value), pad = (hi - lo) * 0.15 || 1;
+      var y = function (v) { return bot - (v - (lo - pad)) / ((hi + pad) - (lo - pad)) * (bot - top); };
+      g.append(sv('line', { x1: x1, y1: y(a.value), x2: x2, y2: y(b.value), class: 'c-hi-line', 'stroke-width': 2.5 }),
+        sv('circle', { cx: x1, cy: y(a.value), r: 6, class: 'c-lo c-ring', 'data-tip': a.label + ' · ' + shown(a, c) }),
+        sv('circle', { cx: x2, cy: y(b.value), r: 7, class: 'c-hi c-ring', 'data-tip': b.label + ' · ' + shown(b, c) }),
+        T(x1, y(a.value) - 14, shown(a, c), 'ct-val', 'middle'), T(x2, y(b.value) - 14, shown(b, c), 'ct-val', 'middle'),
+        T(x1, H - 6, a.label, 'ct-sub', 'middle'), T(x2, H - 6, b.label, 'ct-sub', 'middle'));
+      if (text(c.delta)) g.append(T(W / 2, (y(a.value) + y(b.value)) / 2 + 22, c.delta, 'ct-val', 'middle'));
+      return H;
+    },
+    // 워터폴: 증감이 쌓여 합계가 되는 값
+    waterfall: function (g, W, c) {
+      var it = list(c.items), H = 210, top = 24, base = H - 26, n = it.length + 1, slot = W / n, bw = Math.min(24, slot * 0.55);
+      var cum = 0, steps = it.map(function (i) { var s = { from: cum, to: cum + i.value, i: i }; cum += i.value; return s; });
+      var hiV = Math.max.apply(null, steps.map(function (s) { return Math.max(s.from, s.to); }).concat([cum])), loV = Math.min(0, Math.min.apply(null, steps.map(function (s) { return Math.min(s.from, s.to); })));
+      var y = function (v) { return base - (v - loV) / (hiV - loV) * (base - top); };
+      g.append(sv('line', { x1: 0, x2: W, y1: y(0) + 0.5, y2: y(0) + 0.5, class: 'c-axis' }));
+      steps.forEach(function (s, k) {
+        var x = k * slot + (slot - bw) / 2, ya = y(Math.max(s.from, s.to)), h = Math.max(2, Math.abs(y(s.from) - y(s.to)));
+        g.append(sv('rect', { x: x, y: ya, width: bw, height: h, rx: 3, class: s.i.value >= 0 ? 'c-hi' : 'c-lo', 'data-tip': s.i.label + ' · ' + shown(s.i, c) }),
+          T(x + bw / 2, (s.i.value >= 0 ? ya - 6 : ya + h + 14), shown(s.i, c), 'ct-val', 'middle'),
+          T(x + bw / 2, base + 18, s.i.label, 'ct-sub', 'middle'));
+        if (k < steps.length) g.append(sv('line', { x1: x + bw, x2: x + slot, y1: y(s.to) + 0.5, y2: y(s.to) + 0.5, class: 'c-grid' }));
+      });
+      var xt = (n - 1) * slot + (slot - bw) / 2, yt = y(cum);
+      g.append(sv('path', { d: vbar(xt, yt, bw, y(0) - yt), class: 'c-hi2', 'data-tip': (text(c.totalLabel) || '합계') + ' · ' + (text(c.totalDisplay) || num(cum)) }),
+        T(xt + bw / 2, yt - 6, text(c.totalDisplay) || num(cum), 'ct-val', 'middle'), T(xt + bw / 2, base + 18, text(c.totalLabel) || '합계', 'ct-sub', 'middle'));
+      return H;
+    },
+    // 덤벨: 두 집단 비교 (같은 눈금)
+    dumbbell: function (g, W, c) {
+      var a = c.a, b = c.b, min = c.min || 0, max = c.max || 100, H = 96, cy = 44, pad = 26;
+      var x = function (v) { return pad + (v - min) / (max - min) * (W - pad * 2); };
+      g.append(sv('line', { x1: pad, x2: W - pad, y1: cy, y2: cy, class: 'c-grid' }),
+        sv('line', { x1: x(a.value), x2: x(b.value), y1: cy, y2: cy, class: 'c-lo-line', 'stroke-width': 4 }),
+        sv('circle', { cx: x(a.value), cy: cy, r: 7, class: (a.hi ? 'c-hi' : 'c-lo') + ' c-ring', 'data-tip': a.label + ' · ' + shown(a, c) }),
+        sv('circle', { cx: x(b.value), cy: cy, r: 7, class: (b.hi ? 'c-hi' : 'c-lo') + ' c-ring', 'data-tip': b.label + ' · ' + shown(b, c) }),
+        T(x(a.value), cy - 15, shown(a, c), 'ct-val', 'middle'), T(x(b.value), cy - 15, shown(b, c), 'ct-val', 'middle'),
+        T(x(a.value), cy + 26, a.label, 'ct-sub', 'middle'), T(x(b.value), cy + 26, b.label, 'ct-sub', 'middle'),
+        T(pad, H - 2, num(min) + (text(c.unit) || ''), 'ct-sub', 'start'), T(W - pad, H - 2, num(max) + (text(c.unit) || ''), 'ct-sub', 'end'));
+      return H;
+    },
+    // 와플: 전체 중 일부 (100이 넘으면 한 칸 = 1%)
+    waffle: function (g, W, c) {
+      var total = c.total, part = c.part, cells = total > 100 ? 100 : total, on = total > 100 ? Math.round(part / total * 100) : part;
+      var cols = c.cols || (cells === 100 ? 10 : Math.min(cells, 10)), sz = 14, gap = 3, rows = Math.ceil(cells / cols);
+      for (var i = 0; i < cells; i++) g.append(sv('rect', { x: (i % cols) * (sz + gap), y: Math.floor(i / cols) * (sz + gap), width: sz, height: sz, rx: 3, class: i < on ? 'c-hi' : 'c-track' }));
+      var gx = cols * (sz + gap) + 18, H = Math.max(rows * (sz + gap), 74);
+      var pct = (part / total * 100).toFixed(1).replace(/\.0$/, '') + '%';
+      g.append(T(gx, 30, text(c.big) || pct, 'ct-big'), T(gx, 52, num(part) + ' / ' + num(total) + (text(c.unit) || ''), 'ct-sub'));
+      if (total > 100) g.append(T(gx, 70, '한 칸 = 1%', 'ct-sub'));
+      g.setAttribute('data-tip', (text(c.partLabel) || '') + ' ' + num(part) + ' / ' + num(total));
+      return H;
+    },
+    // 링: 비율 하나
+    ring: function (g, W, c) {
+      var p = c.total ? c.part / c.total : c.value / 100, R = 44, sw = 12, cx = R + sw / 2 + 2, cy = R + sw / 2 + 2, C = 2 * Math.PI * R;
+      var pct = (p * 100).toFixed(1).replace(/\.0$/, '') + '%';
+      g.append(sv('circle', { cx: cx, cy: cy, r: R, class: 'c-track-line', 'stroke-width': sw, fill: 'none' }),
+        sv('circle', { cx: cx, cy: cy, r: R, class: 'c-hi-line', 'stroke-width': sw, fill: 'none', 'stroke-dasharray': (C * p).toFixed(1) + ' ' + C.toFixed(1), transform: 'rotate(-90 ' + cx + ' ' + cy + ')', 'stroke-linecap': 'butt', 'data-tip': pct }),
+        T(cx, cy + 6, text(c.big) || pct, 'ct-ring', 'middle'));
+      list(c.lines).forEach(function (l, k) { g.append(T(cx * 2 + 14, cy - 8 + k * 20, l, k ? 'ct-sub' : 'ct-val')); });
+      return cy * 2;
+    },
+    // 불릿: 정해진 척도 위의 점수
+    bullet: function (g, W, c) {
+      var it = list(c.items), lw = labelCol(it.map(function (i) { return i.label; }), W), vw = 52, max = c.max, bw = Math.max(60, W - lw - vw), row = 30, bh = 12;
+      it.forEach(function (i, k) {
+        var y = k * row + 6;
+        g.append(T(lw - 10, y + 10, i.label, 'ct-lab', 'end'),
+          sv('rect', { x: lw, y: y, width: bw, height: bh, rx: 6, class: 'c-track' }),
+          sv('path', { d: hbar(lw, y, Math.max(2, i.value / max * bw), bh), class: i.hi ? 'c-hi' : 'c-lo', 'data-tip': i.label + ' · ' + shown(i, c) }),
+          T(lw + bw + 8, y + 10, shown(i, c), 'ct-val'));
+      });
+      var yb = it.length * row + 4;
+      g.append(T(lw, yb + 10, text(c.minLabel) || '0', 'ct-sub', 'start'), T(lw + bw, yb + 10, text(c.maxLabel) || num(max), 'ct-sub', 'end'));
+      return yb + 14;
+    },
+    // 목표선 막대: 목표 대비 값
+    goal: function (g, W, c) {
+      var max = Math.max(c.value, c.goal) * 1.12, H = 74, y = 26, bh = 20, x = function (v) { return v / max * (W - 8); };
+      g.append(sv('rect', { x: 0, y: y, width: W - 8, height: bh, rx: 4, class: 'c-track' }),
+        sv('path', { d: hbar(0, y, x(c.value), bh), class: 'c-hi', 'data-tip': (text(c.label) || '') + ' ' + (text(c.display) || num(c.value)) }),
+        sv('line', { x1: x(c.goal), x2: x(c.goal), y1: y - 8, y2: y + bh + 8, class: 'c-ref' }),
+        T(x(c.goal), y - 12, text(c.goalLabel) || ('목표 ' + num(c.goal)), 'ct-sub', 'middle'),
+        T(Math.min(x(c.value), W - 8), y + bh + 22, text(c.display) || num(c.value), 'ct-val', 'end'));
+      return H;
+    },
+    // 범위 막대: 최소~최대
+    range: function (g, W, c) {
+      var it = list(c.items), lw = labelCol(it.map(function (i) { return i.label; }), W), max = c.max, vw = 72, bw = Math.max(60, W - lw - vw), row = 32, bh = 14;
+      var x = function (v) { return lw + v / max * bw; };
+      it.forEach(function (i, k) {
+        var y = k * row + 6, xa = x(i.min), xb = Math.max(x(i.max), xa + bh);
+        g.append(T(lw - 10, y + 11, i.label, 'ct-lab', 'end'),
+          sv('line', { x1: lw, x2: lw + bw, y1: y + bh / 2, y2: y + bh / 2, class: 'c-grid' }),
+          sv('rect', { x: xa, y: y, width: xb - xa, height: bh, rx: bh / 2, class: i.hi ? 'c-hi' : 'c-lo', 'data-tip': i.label + ' · ' + text(i.display) }),
+          T(xb + 8, y + 11, text(i.display), 'ct-val'));
+      });
+      var yb = it.length * row + 4;
+      g.append(T(lw, yb + 10, '0', 'ct-sub', 'start'), T(lw + bw, yb + 10, num(max) + (text(c.unit) || ''), 'ct-sub', 'end'));
+      return yb + 14;
+    },
+    // 단계 띠: 과정 안에서 맡은 몫
+    steps: function (g, W, c) {
+      var it = list(c.items), n = it.length, gap = 2, cw = (W - gap * (n - 1)) / n, y = 22, h = 30;
+      g.append(sv('rect', { x: 0, y: 2, width: 10, height: 10, rx: 2, class: 'c-hi' }), T(16, 11, text(c.onLabel) || '자동', 'ct-sub'),
+        sv('rect', { x: 64, y: 2, width: 10, height: 10, rx: 2, class: 'c-lo' }), T(80, 11, text(c.offLabel) || '직접', 'ct-sub'));
+      it.forEach(function (i, k) {
+        var x = k * (cw + gap);
+        g.append(sv('rect', { x: x, y: y, width: cw, height: h, rx: 4, class: i.on ? 'c-hi' : 'c-lo', 'data-tip': i.label + ' · ' + (i.on ? (text(c.onLabel) || '자동') : (text(c.offLabel) || '직접')) }));
+        var lab = i.label, fs = 12;
+        if (textW(lab, fs) > cw - 2) lab = String(k + 1);
+        g.append(T(x + cw / 2, y + h + 16, lab, 'ct-sub', 'middle'));
+      });
+      return y + h + 22;
+    },
+    // 점 격자: 전체 중 몇 개 (이름은 마우스를 올리면)
+    dots: function (g, W, c) {
+      var total = c.total, on = c.on == null ? total : c.on, cols = c.cols || total, r = 12, gap = 6;
+      var step = Math.min(r * 2 + gap, (W - 4) / cols), rr = Math.max(4, Math.min(r, step / 2 - 2)), rows = Math.ceil(total / cols), names = list(c.names);
+      for (var i = 0; i < total; i++) {
+        var col = i % cols, row = Math.floor(i / cols);
+        g.append(sv('circle', { cx: col * step + rr + 2, cy: row * (rr * 2 + gap) + rr + 2, r: rr, class: i < on ? (c.shade ? 'c-shade-' + row : 'c-hi') : 'c-track', 'data-tip': text(names[i]) || null }));
+      }
+      var h = rows * (rr * 2 + gap) + 4;
+      if (text(c.caption)) { g.append(T(0, h + 14, c.caption, 'ct-sub')); h += 20; }
+      return h;
+    },
+    // 선: 이어진 회차 값
+    line: function (g, W, c) {
+      var it = list(c.items), H = 150, top = 26, base = H - 28, pad = 30, n = it.length;
+      var max = Math.max.apply(null, it.map(function (i) { return i.value; })), min = 0;
+      var x = function (k) { return pad + k * (W - pad * 2) / (n - 1); }, y = function (v) { return base - (v - min) / (max - min) * (base - top); };
+      g.append(sv('line', { x1: 0, x2: W, y1: base + 0.5, y2: base + 0.5, class: 'c-axis' }),
+        sv('polyline', { points: it.map(function (i, k) { return x(k) + ',' + y(i.value); }).join(' '), class: 'c-hi-line', fill: 'none', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+      it.forEach(function (i, k) {
+        g.append(sv('circle', { cx: x(k), cy: y(i.value), r: 5, class: 'c-hi c-ring', 'data-tip': i.label + ' · ' + shown(i, c) }),
+          T(x(k), y(i.value) - 12, shown(i, c), 'ct-val', 'middle'), T(x(k), H - 8, i.label, 'ct-sub', 'middle'));
+      });
+      return H;
+    },
+    // 100% 띠: 한 전체를 나눈 비율
+    stack: function (g, W, c) {
+      var it = list(c.items), sum = it.reduce(function (a, i) { return a + i.value; }, 0), x = 0, gap = 2, h = 28, cls = ['c-hi', 'c-lo', 'c-hi2'];
+      it.forEach(function (i, k) {
+        var w = i.value / sum * (W - gap * (it.length - 1));
+        g.append(sv('rect', { x: x, y: 0, width: w, height: h, rx: 4, class: cls[k % cls.length], 'data-tip': i.label + ' · ' + shown(i, c) }));
+        var lab = shown(i, c);
+        if (textW(lab, 13, true) + 16 < w) g.append(T(x + 8, 19, lab, 'ct-in'));
+        g.append(sv('rect', { x: x, y: h + 12, width: 10, height: 10, rx: 2, class: cls[k % cls.length] }), T(x + 16, h + 21, i.label + ' ' + lab, 'ct-sub'));
+        x += w + gap;
+      });
+      return h + 28;
+    }
+  };
+  var WIDE = { bars: 1, funnel: 1, columns: 1, waterfall: 1, bullet: 1, range: 1, steps: 1, dots: 1, line: 1, stack: 1 };
+
+  // 표로 보기: 같은 숫자를 글로
+  function chartRows(c) {
+    if (Array.isArray(c.table)) return c.table;
+    var it = list(c.items);
+    switch (c.type) {
+      case 'slope': return [[c.from.label, shown(c.from, c)], [c.to.label, shown(c.to, c)]];
+      case 'dumbbell': return [[c.a.label, shown(c.a, c)], [c.b.label, shown(c.b, c)]];
+      case 'waffle': case 'ring': return [[text(c.partLabel) || '부분', num(c.part != null ? c.part : c.value)], [text(c.totalLabel) || '전체', c.total != null ? num(c.total) : '100%']];
+      case 'goal': return [[text(c.label) || '값', text(c.display) || num(c.value)], ['목표', num(c.goal)]];
+      case 'range': return it.map(function (i) { return [i.label, text(i.display)]; });
+      case 'steps': return it.map(function (i) { return [i.label, i.on ? (text(c.onLabel) || '자동') : (text(c.offLabel) || '직접')]; });
+      case 'dots': return list(c.names).length ? list(c.names).map(function (n, k) { return [n, k < (c.on == null ? c.total : c.on) ? '○' : '—']; }) : [['전체', num(c.total)], ['표시', num(c.on == null ? c.total : c.on)]];
+      case 'waterfall': return it.map(function (i) { return [i.label, shown(i, c)]; }).concat([[text(c.totalLabel) || '합계', text(c.totalDisplay) || '']]);
+      default: return it.map(function (i) { return [i.label, shown(i, c)]; });
+    }
+  }
+
+  var chartTip = null;
+  function chartTipOn(fig) {
+    if (!chartTip) { chartTip = el('div', { class: 'chart-tip', role: 'presentation' }); document.body.append(chartTip); }
+    fig.addEventListener('pointermove', function (e) {
+      var t = e.target.closest && e.target.closest('[data-tip]');
+      if (!t || !fig.contains(t)) { chartTip.classList.remove('is-on'); return; }
+      chartTip.textContent = t.getAttribute('data-tip');
+      chartTip.style.left = (e.clientX + 14) + 'px'; chartTip.style.top = (e.clientY + 14) + 'px';
+      chartTip.classList.add('is-on');
+    });
+    fig.addEventListener('pointerleave', function () { chartTip.classList.remove('is-on'); });
+  }
+
+  function chartFigure(c) {
+    var draw = DRAW[c.type];
+    if (!draw) return null;
+    var svgEl = sv('svg', { class: 'chart-svg', role: 'img', 'aria-label': text(c.title) + ': ' + chartRows(c).map(function (r) { return r.join(' '); }).join(', ') });
+    var fig = el('figure', { class: 'chart chart--' + c.type + ((c.wide != null ? c.wide : WIDE[c.type]) ? ' is-wide' : '') }, [
+      el('figcaption', { class: 'chart-title' }, c.title),
+      svgEl,
+      text(c.note) && el('p', { class: 'chart-note' }, c.note),
+      el('details', { class: 'chart-table' }, [el('summary', null, '표로 보기'),
+        el('table', null, el('tbody', null, chartRows(c).map(function (r) { return el('tr', null, [el('th', { scope: 'row' }, r[0]), el('td', null, r[1])]); })))])
+    ]);
+    var lastW = 0;
+    function render() {
+      var W = Math.floor(svgEl.getBoundingClientRect().width);
+      if (!W || W === lastW) return;
+      lastW = W;
+      svgEl.replaceChildren();
+      var g = sv('g', { transform: 'translate(0,4)' });
+      svgEl.append(g);
+      var H = draw(g, W, c) + 10;
+      svgEl.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svgEl.setAttribute('height', H);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(render).observe(svgEl);
+    requestAnimationFrame(render);
+    chartTipOn(fig);
+    return fig;
+  }
+
   function renderDetail(root) {
     var id = new URLSearchParams(location.search).get('id');
     var index = -1;
@@ -1051,7 +1336,8 @@
       var body = s.body(p);
       var imgs = s.images ? detailImages : [];
       var learned = s.learned ? s.learned(p) : [];
-      return { s: s, body: body, imgs: imgs, learned: learned, filled: body.length + imgs.length + learned.length > 0 };
+      var charts = list(p.charts).filter(function (c) { return c && c.section === s.id; });
+      return { s: s, body: body, imgs: imgs, learned: learned, charts: charts, filled: body.length + imgs.length + learned.length + charts.length > 0 };
     });
     // 선택 섹션: 서비스 교육 자료가 있으면 '설계·실행' 다음에
     if (p.training && typeof p.training === 'object') {
@@ -1129,6 +1415,15 @@
 
     var story = el('div', { class: 'story' }, sections.map(function (x, i) {
       var body = el('div', { class: 'story-body' + (x.node ? ' is-wide' : '') });
+      var figs = list(x.charts).map(chartFigure).filter(Boolean);
+      // 좁은 그래프는 두 장씩 한 줄. 짝이 없으면 한 줄 전체로 (빈칸이 남지 않게)
+      var alone = null;
+      figs.forEach(function (f) {
+        if (f.classList.contains('is-wide')) { if (alone) alone.classList.add('is-wide'); alone = null; }
+        else alone = alone ? null : f;
+      });
+      if (alone) alone.classList.add('is-wide');
+      if (figs.length) body.append(el('div', { class: 'charts' }, figs));
       append(body, renderBlocks(x.body));
       if (x.node) body.append(x.node);
       if (x.imgs.length) {

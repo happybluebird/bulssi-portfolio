@@ -695,6 +695,25 @@
     ]);
   }
 
+  /* 영상 안전장치 (2026-12-12): 브라우저가 WebM(VP9)을 풀다 가끔 '디코드 오류'로 멈춤(같은 영상을 두 곳에서 동시에 풀 때 재현됨).
+     오류가 나면 WebM 소스를 빼고 MP4로 다시 불러와, 재생 중이었거나 재생하려던 영상이면 이어서 재생 */
+  function videoFallback(video) {
+    var wanted = false, swapped = false;
+    video.addEventListener('play', function () { wanted = true; });
+    video.addEventListener('error', function () {
+      if (swapped) return;
+      var webm = video.querySelector('source[type="video/webm"]');
+      if (!webm) return;
+      swapped = true;
+      var at = video.currentTime || 0;
+      webm.remove();
+      video.load();
+      if (at) video.addEventListener('loadedmetadata', function () { try { video.currentTime = at; } catch (e) {} }, { once: true });
+      if (wanted || video.autoplay) { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
+    return video;
+  }
+
   /* 영상형: 실제 사이트를 쓰는 화면을 브라우저 창 안에서 재생 (목차에선 올리거나 고를 때만, 상세에선 반복)
      모션 축소 설정이면 자동 재생하지 않고 첫 화면(poster)만 */
   function videoCover(p, c, hero) {
@@ -702,6 +721,7 @@
     video.muted = true;
     if (text(c.webm)) video.append(el('source', { src: c.webm, type: 'video/webm' }));
     video.append(el('source', { src: c.src, type: 'video/mp4' }));
+    videoFallback(video);
     // frame: "phone" = 휴대폰 크기 앱(세로 영상)을 휴대폰 틀 안에, 그 밖에는 브라우저 창 안에
     var phone = c.frame === 'phone';
     var cv = el('div', { class: 'cv cv--video' + (phone ? ' cv--phone' : '') + (hero ? ' cv--hero' : ''), 'aria-hidden': 'true' }, phone ? [
@@ -885,6 +905,7 @@
       if (im.width && im.height) { media.width = im.width; media.height = im.height; }
       if (text(im.webm)) media.append(el('source', { src: im.webm, type: 'video/webm' }));
       media.append(el('source', { src: im.video, type: 'video/mp4' }));
+      videoFallback(media);
     } else {
       media = imageNode(im, { alt: alt, lazy: true });
       media.addEventListener('error', function () { f.remove(); });

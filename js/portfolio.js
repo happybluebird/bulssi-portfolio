@@ -596,7 +596,7 @@
       pf.loadFromHTML(pageEls);
       pf.on('flip', function (e) { load(e.data - 3, e.data + 4); if (!timer) place(e.data); });
       pf.on('changeState', function (e) { if (e.data === 'user_fold' || e.data === 'fold_corner') { var cur = pf.getCurrentPageIndex(); load(cur - 3, cur + 4); place(-1); } });
-      if (hero && reduceMQ.matches) { load(0, stops[stops.length - 1] + 2); pf.turnToPage(stops[stops.length - 1]); place(pf.getCurrentPageIndex()); }
+      if (hero && reduceMQ.matches) { load(stops[stops.length - 1] - 2, stops[stops.length - 1] + 3); pf.turnToPage(stops[stops.length - 1]); place(pf.getCurrentPageIndex()); }
       return true;
     }
     var wish = false;   // 켜짐 요청. 라이브러리를 불러오는 중이면 다 불러온 뒤 apply()

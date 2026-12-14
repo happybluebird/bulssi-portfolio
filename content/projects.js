@@ -2931,7 +2931,39 @@ window.BULSSI_PROJECTS = {
       ],
       "contentStatus": "from_portfolio_2026_11",
       "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04) · Part.3 원본 PDF(2026.12.14 받음, 46~47쪽 지은이 소개는 개인정보라 뺌)",
-      "intent": "서울에서 어느 공원에 갈지 고민하는 사람을 위해 공원 5곳을 직접 다녀와 소개했습니다."
+      "intent": "서울에서 어느 공원에 갈지 고민하는 사람을 위해 공원 5곳을 직접 다녀와 소개했습니다.",
+      "cover": {
+        "type": "book",
+        "pages": [
+          "assets/projects/osaek-book/p00.webp",
+          "assets/projects/osaek-book/p01.webp",
+          "assets/projects/osaek-book/p02.webp",
+          "assets/projects/osaek-book/p03.webp",
+          "assets/projects/osaek-book/p04.webp",
+          "assets/projects/osaek-book/p05.webp",
+          "assets/projects/osaek-book/p06.webp",
+          "assets/projects/osaek-book/p07.webp",
+          "assets/projects/osaek-book/p08.webp",
+          "assets/projects/osaek-book/p09.webp",
+          "assets/projects/osaek-book/p10.webp",
+          "assets/projects/osaek-book/p11.webp",
+          "assets/projects/osaek-book/p12.webp",
+          "assets/projects/osaek-book/p13.webp",
+          "assets/projects/osaek-book/p14.webp",
+          "assets/projects/osaek-book/p15.webp",
+          "assets/projects/osaek-book/p16.webp",
+          "assets/projects/osaek-book/p17.webp",
+          "assets/projects/osaek-book/p18.webp"
+        ],
+        "ratio": 0.906,
+        "stops": [
+          1,
+          5,
+          13,
+          17
+        ],
+        "caption": "Part.3 올림픽공원 편 · 44~63쪽"
+      }
     },
     {
       "id": "deptsns",

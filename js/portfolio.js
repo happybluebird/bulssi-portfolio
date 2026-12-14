@@ -547,10 +547,14 @@
     var bookEl = el('div', { class: 'bk' }, pageEls);   // 라이브러리가 없을 때도 앞표지는 보임
     load(0, 0);
     var shift = el('span', { class: 'cv-book-in is-front' }, bookEl);
+    // 쪽 비율(가로/세로, 기본 4:5). 높이는 그대로 두고 펼친 두 쪽 너비를 맞춰 가운데에 둠
+    var ratio = Number(c.ratio) > 0 ? Number(c.ratio) : .8;
+    var bookW = 96 * ratio;
+    var bookBox = ratio === .8 ? null : 'width:' + bookW.toFixed(2) + 'cqw;left:' + ((100 - bookW) / 2).toFixed(2) + 'cqw';
     var markImg = toImage(c.markImage);
     var cv = el('div', { class: 'cv cv--book' + (hero ? ' cv--hero' : ''), 'aria-hidden': 'true' }, [
       el('span', { class: 'cv-book-glow' }),
-      el('span', { class: 'cv-book' }, shift),
+      el('span', { class: 'cv-book', style: bookBox }, shift),
       el('span', { class: 'cv-mark' }, [markImg && el('img', { src: markImg.src, alt: '' }), p.name]),
       text(c.caption) && el('span', { class: 'cv-book-cap' }, hero ? [c.caption, el('span', { class: 'cv-book-hint' }, ' · 책장을 끌거나 눌러 넘겨 보세요')] : c.caption),
       el('span', { class: 'cv-view' }, 'VIEW')
@@ -589,7 +593,7 @@
       if (!cv.isConnected || !bookEl.clientWidth) return false;
       load(0, 2);
       pf = new St.PageFlip(bookEl, {
-        width: 400, height: 500, size: 'stretch', minWidth: 60, maxWidth: 1400, minHeight: 75, maxHeight: 1750,
+        width: 400, height: Math.round(400 / ratio), size: 'stretch', minWidth: 60, maxWidth: 1400, minHeight: 75, maxHeight: 1750,
         showCover: true, usePortrait: false, autoSize: true, drawShadow: true, maxShadowOpacity: .5,
         flippingTime: BOOK_HAND, mobileScrollSupport: false, useMouseEvents: hero, showPageCorners: hero
       });

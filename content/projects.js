@@ -2880,6 +2880,13 @@ window.BULSSI_PROJECTS = {
       },
       "detailImages": [
         {
+          "src": "assets/projects/osaek-cover.jpg",
+          "alt": "「오색바람개비」 앞표지: 남산서울타워와 단풍 사진 위에 ‘다섯 명의 청춘을 담은 오색바람개비’ 제목",
+          "width": 800,
+          "height": 862,
+          "caption": "앞표지"
+        },
+        {
           "src": "assets/projects/osaek-p44-45.jpg",
           "alt": "올림픽공원 조형물 사진을 반원으로 자른 잠실 편 여는 쪽",
           "width": 1600,

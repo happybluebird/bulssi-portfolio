@@ -2850,7 +2850,7 @@ window.BULSSI_PROJECTS = {
       "approach": [
         {
           "label": "내 역할",
-          "text": "레이아웃 선정 · 디자인 시안 · 사진 구도, Part.3 올림픽공원 편"
+          "text": "레이아웃 선정 · 디자인 시안 · 사진 구도, Part.3 올림픽공원 편(44~63쪽)"
         }
       ],
       "outcome": [
@@ -2870,14 +2870,60 @@ window.BULSSI_PROJECTS = {
       "role": "레이아웃 · 디자인 시안 · Part.3 올림픽공원 편",
       "period": "2023.09 – 12",
       "link": null,
-      "image": null,
-      "detailImages": [],
-      "cover": {
-        "type": "symbol",
-        "symbol": "book"
+      "image": {
+        "src": "assets/projects/osaek-spreads.jpg",
+        "alt": "「오색바람개비」 Part.3 올림픽공원 편 펼침면 4개: 잠실 여는 쪽, SEOUL OLYMPIC PARK, 평화의 문과 국기 광장, 낭만 그리고 청춘",
+        "width": 1260,
+        "height": 746,
+        "caption": "Part.3 올림픽공원 편 펼침면",
+        "showInDetail": false
       },
+      "detailImages": [
+        {
+          "src": "assets/projects/osaek-p44-45.jpg",
+          "alt": "올림픽공원 조형물 사진을 반원으로 자른 잠실 편 여는 쪽",
+          "width": 1600,
+          "height": 884,
+          "caption": "Part.3 잠실 올림픽공원 여는 쪽 (44~45쪽)"
+        },
+        {
+          "src": "assets/projects/osaek-p48-49.jpg",
+          "alt": "Chapter 01 & Jamsil Olympic 글상자와 올림픽공원 표지석 사진",
+          "width": 1600,
+          "height": 884,
+          "caption": "Chapter 01 · 올림픽공원 (48~49쪽)"
+        },
+        {
+          "src": "assets/projects/osaek-p50-51.jpg",
+          "alt": "하늘 사진 여러 장과 SEOUL OLYMPIC PARK 제목을 배치한 펼침면",
+          "width": 1600,
+          "height": 884,
+          "caption": "SEOUL OLYMPIC PARK (50~51쪽)"
+        },
+        {
+          "src": "assets/projects/osaek-p56-57.jpg",
+          "alt": "조각공원 조형물 사진과 소개 글을 배치한 펼침면",
+          "width": 1600,
+          "height": 884,
+          "caption": "A Trip to Olympic · 올림픽조각공원 (56~57쪽)"
+        },
+        {
+          "src": "assets/projects/osaek-p58-59.jpg",
+          "alt": "평화의 문과 국기 광장 사진과 소개 글",
+          "width": 1600,
+          "height": 884,
+          "caption": "World Peace Gate · The National Flag Square (58~59쪽)"
+        },
+        {
+          "src": "assets/projects/osaek-p62-63.jpg",
+          "alt": "나홀로나무 사진을 두 쪽에 걸쳐 넣은 마지막 펼침면",
+          "width": 1600,
+          "height": 884,
+          "caption": "낭만 그리고 청춘 (62~63쪽)"
+        }
+      ],
       "contentStatus": "from_portfolio_2026_11",
-      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04) · 작업 이미지 없음",
+      "sourceNote": "뤼튼 Brand Marketer 포트폴리오·경력기술서(2026.11.30 제출본, 노션 지원 현황) · 노션 경험 재료(2026.12.04) · Part.3 원본 PDF(2026.12.14 받음, 46~47쪽 지은이 소개는 개인정보라 뺌)",
       "intent": "서울에서 어느 공원에 갈지 고민하는 사람을 위해 공원 5곳을 직접 다녀와 소개했습니다."
     },
     {

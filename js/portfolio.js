@@ -900,6 +900,106 @@
     return a;
   }
 
+  // 누르면 크게 보는 그림 표시 (실제 열기는 mountLightbox 가 맡음)
+  function zoomable(img) {
+    img.classList.add('is-zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt ? img.alt + ' · ' : '') + '크게 보기');
+    return img;
+  }
+
+  /* 기능별 화면(선택, p.features): 설계·실행 구간에서 기능·콘텐츠 종류마다 화면 한 장 + 이름 + 한 줄 설명.
+     묶음 { title, note, cols, ratio, items: [{ label, text, image, fit }] } — 글은 데이터에 적힌 그대로 */
+  function featureGroups(p) {
+    return list(p.features).map(function (g) {
+      var items = list(g && g.items).filter(function (it) { return it && toImage(it.image); });
+      if (!items.length) return null;
+      var grid = el('div', { class: 'feats-grid', style: '--feat-cols:' + (+g.cols || 2) + ';--feat-ratio:' + (text(g.ratio) || '16 / 10') });
+      items.forEach(function (it) {
+        var im = toImage(it.image);
+        var img = imageNode(im, { alt: text(it.label), lazy: true });
+        var card = el('figure', { class: 'feat' }, [
+          el('div', { class: 'feat-shot' + (it.fit === 'contain' ? ' is-contain' : '') }, zoomable(img)),
+          el('figcaption', null, [text(it.label) && el('strong', null, it.label), text(it.text) && el('span', null, it.text)])
+        ]);
+        img.addEventListener('error', function () { card.remove(); });
+        grid.append(card);
+      });
+      return el('div', { class: 'feats' }, [
+        text(g.title) && el('p', { class: 'feats-k' }, g.title),
+        grid,
+        text(g.note) && el('p', { class: 'feats-note' }, g.note)
+      ]);
+    }).filter(Boolean);
+  }
+
+  /* 그림 크게 보기: 상세 페이지의 그림(.is-zoomable)을 누르면 화면 가득 띄움. ←/→ 로 앞뒤 그림, Esc·바탕 누르면 닫힘 */
+  function mountLightbox(scope) {
+    var imgs = [], cur = 0, opener = null;
+    var big = el('img', { alt: '' });
+    var cap = el('figcaption');
+    var count = el('p', { class: 'lb-count', 'aria-live': 'polite' });
+    var btn = function (cls, label, kind) { var b = el('button', { type: 'button', class: cls, 'aria-label': label }, kind ? icon(kind) : '닫기'); return b; };
+    var close = btn('lb-close', '닫기'), prev = btn('lb-nav lb-prev', '이전 그림', 'left'), next = btn('lb-nav lb-next', '다음 그림', 'right');
+    var box = el('div', { class: 'lb', role: 'dialog', 'aria-modal': 'true', 'aria-label': '그림 크게 보기', hidden: true }, [
+      el('figure', { class: 'lb-fig' }, [big, cap]), prev, next, close, count
+    ]);
+    document.body.append(box);
+    function captionOf(img) {
+      var f = img.closest('figure'), c = f && f.querySelector('figcaption');
+      if (!c) return img.alt;
+      var parts = [].slice.call(c.children).map(function (n) { return n.textContent.trim(); }).filter(Boolean);
+      return parts.length > 1 ? parts.join(' — ') : c.textContent.trim();
+    }
+    function show(i) {
+      cur = (i + imgs.length) % imgs.length;
+      var img = imgs[cur];
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      cap.textContent = captionOf(img);
+      count.textContent = (cur + 1) + ' / ' + imgs.length;
+      prev.hidden = next.hidden = imgs.length < 2;
+    }
+    function open(img) {
+      imgs = [].slice.call(scope.querySelectorAll('img.is-zoomable'));
+      opener = img;
+      box.hidden = false;
+      document.documentElement.classList.add('lb-open');
+      show(Math.max(0, imgs.indexOf(img)));
+      close.focus();
+    }
+    function shut() {
+      box.hidden = true;
+      document.documentElement.classList.remove('lb-open');
+      big.removeAttribute('src');
+      if (opener) opener.focus({ preventScroll: true });
+    }
+    scope.addEventListener('click', function (e) {
+      var img = e.target.closest && e.target.closest('img.is-zoomable');
+      if (img) open(img);
+    });
+    scope.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('is-zoomable')) { e.preventDefault(); open(e.target); }
+    });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lb-fig')) shut(); });
+    close.addEventListener('click', shut);
+    prev.addEventListener('click', function () { show(cur - 1); });
+    next.addEventListener('click', function () { show(cur + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') shut();
+      else if (e.key === 'ArrowLeft') show(cur - 1);
+      else if (e.key === 'ArrowRight') show(cur + 1);
+      else if (e.key === 'Tab') {   // 초점은 창 안에서만 돎
+        var fs = [prev, next, close].filter(function (b) { return !b.hidden; });
+        var k = fs.indexOf(document.activeElement);
+        e.preventDefault();
+        fs[(k + (e.shiftKey ? -1 : 1) + fs.length) % fs.length].focus();
+      }
+    });
+  }
+
   function figure(im, alt) {
     // wide: true 또는 가로가 세로의 2.4배 이상(표·대시보드 띠)인 그림은 이미지 묶음에서도 한 줄을 다 씀
     var wide = im.wide === true || (im.width && im.height && im.width / im.height >= 2.4);
@@ -916,6 +1016,7 @@
     } else {
       media = imageNode(im, { alt: alt, lazy: true });
       media.addEventListener('error', function () { f.remove(); });
+      zoomable(media);
     }
     append(f, [media, text(im.caption) && el('figcaption', null, im.caption)]);
     return f;
@@ -1431,6 +1532,7 @@
       if (figs.length) body.append(el('div', { class: 'charts' }, figs));
       append(body, renderBlocks(x.body));
       if (x.node) body.append(x.node);
+      if (x.s.id === 'build') append(body, featureGroups(p));
       if (x.imgs.length) {
         var figs = x.imgs.map(function (im, k) { return figure(im, p.name + ' 작업 화면 ' + (k + 1)); });
         body.append(figs.length > 1 ? el('div', { class: 'story-gallery' }, figs) : figs[0]);
@@ -1462,6 +1564,7 @@
         pager
       ])
     ]);
+    if (!root._lightbox) { root._lightbox = true; mountLightbox(root); }
 
     // 새로고침·직접 진입 시 #problem 같은 구간 주소로 이동
     if (location.hash.length > 1) {

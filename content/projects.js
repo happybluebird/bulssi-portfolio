@@ -180,6 +180,117 @@ window.BULSSI_PROJECTS = {
         "Claude Code",
         "Antigravity"
       ],
+      "features": [
+        {
+          "title": "기능별 화면",
+          "cols": 2,
+          "ratio": "16 / 10",
+          "note": "cosmoslib.com 2026.12.19 캡처 · 생일 우주 · 오늘의 우주 · 다시 오게 하는 장치는 2026.11.05 시연 영상 장면 · 그림을 누르면 크게 보입니다",
+          "items": [
+            {
+              "label": "생일 우주",
+              "text": "생일을 넣으면 그날 NASA가 올린 사진, 한국어 해설, ‘이 날의 시’가 나옵니다.",
+              "image": {
+                "src": "assets/projects/space-f-birthday.jpg",
+                "alt": "생일 우주 결과 화면: 2000년 7월 20일 NASA 사진 ‘태양의 자기 아케이드’와 이 날의 시",
+                "width": 1280,
+                "height": 740
+              }
+            },
+            {
+              "label": "오늘의 우주",
+              "text": "NASA가 오늘 올린 사진을 한국어 3줄 요약과 사서 해설로 읽고, 어제 · 다음 날로 넘깁니다.",
+              "image": {
+                "src": "assets/projects/space-f-today.jpg",
+                "alt": "오늘의 우주 화면: 2026년 11월 4일 사진 ‘숨겨진 은하 아이씨 342’와 3줄 요약",
+                "width": 1280,
+                "height": 740
+              }
+            },
+            {
+              "label": "우주 날씨",
+              "text": "NASA SDO 실시간 태양 관측 영상과 NOAA SWPC 지자기 지수(Kp)를 도시별로 봅니다.",
+              "image": {
+                "src": "assets/projects/space-f-weather.jpg",
+                "alt": "우주 날씨 화면: 실시간 태양 관측 영상과 서울 기준 지자기 지수",
+                "width": 1600,
+                "height": 1000
+              }
+            },
+            {
+              "label": "우주 타로",
+              "text": "생일 우주 아래에서 78장 덱으로 오늘의 카드 뽑기와 3장 스프레드를 합니다.",
+              "image": {
+                "src": "assets/projects/space-f-tarot.jpg",
+                "alt": "생일 우주 입력 칸과 그 아래 우주 타로: 오늘의 카드 뽑기 · 3장 스프레드 · 78장 덱",
+                "width": 1600,
+                "height": 1000
+              }
+            },
+            {
+              "label": "천체보관소",
+              "text": "NASA · ESA · SIMBAD 자료로 정리한 천체 36개를 분류 7개와 검색으로 찾습니다.",
+              "image": {
+                "src": "assets/projects/space-f-archive.jpg",
+                "alt": "천체보관소 목록: 전체 36개, 행성·왜소행성 · 위성 · 성운 · 항성 · 외계행성 · 은하 · 블랙홀 분류",
+                "width": 1600,
+                "height": 1000
+              }
+            },
+            {
+              "label": "천체 기록",
+              "text": "천체마다 거리 · 별자리 · 공식 명칭 · 출처를 적고, 같은 분류의 천체로 이어 줍니다.",
+              "image": {
+                "src": "assets/projects/space-f-object.jpg",
+                "alt": "천체 기록 화면: 솜브레로 은하, 약 3,000만 광년, 출처 NASA Hubble Messier Catalog",
+                "width": 1600,
+                "height": 1000
+              }
+            },
+            {
+              "label": "묻기",
+              "text": "질문하면 NASA · ESA 문서를 근거로 출처와 함께 답합니다. 하루 2회, 로그인하면 3회.",
+              "image": {
+                "src": "assets/projects/space-f-ask.jpg",
+                "alt": "묻기 화면: 질문 입력 칸, 추천 질문, 기초 어휘집, 사서 노트",
+                "width": 1600,
+                "height": 1000
+              }
+            },
+            {
+              "label": "블랙홀 관측",
+              "text": "빛이 휘는 경로를 계산해 그린 블랙홀을 돌려 보고, 전파 · 가시광 · X선으로 바꿔 봅니다.",
+              "image": {
+                "src": "assets/projects/space-f-blackhole.jpg",
+                "alt": "블랙홀 관측 화면: 빛이 휘어 보이는 블랙홀과 전파 · 가시광 · X선 전환 버튼",
+                "width": 1600,
+                "height": 1000
+              }
+            },
+            {
+              "label": "다시 오게 하는 장치",
+              "text": "결과 화면에 친구에게 보내기 · 이미지로 저장 · 생일 캘린더에 넣기 · 친구 생일 넣어 보기를 붙였습니다(10.23).",
+              "image": {
+                "src": "assets/projects/space-f-return.jpg",
+                "alt": "생일 우주 결과 아래: 친구에게 보내기, 이미지로 저장, 생일 캘린더에 넣기, 친구 생일도 넣어 보기",
+                "width": 1280,
+                "height": 740
+              }
+            },
+            {
+              "label": "휴대폰 화면",
+              "text": "휴대폰에서는 아래 탭바 4칸(오늘 · 생일 우주 · 천체보관소 · 묻기)으로 옮겨 다닙니다.",
+              "fit": "contain",
+              "image": {
+                "src": "assets/projects/space-f-mobile.jpg",
+                "alt": "휴대폰 첫 화면: 생일 입력 칸과 아래 탭바 4칸",
+                "width": 780,
+                "height": 1560
+              }
+            }
+          ]
+        }
+      ],
       "charts": [
         {
           "section": "judgment",
@@ -819,6 +930,106 @@ window.BULSSI_PROJECTS = {
         "Higgsfield",
         "Claude Code",
         "Figma"
+      ],
+      "features": [
+        {
+          "title": "콘텐츠 종류별 표지",
+          "cols": 3,
+          "ratio": "4 / 5",
+          "note": "@ocm.magazine 게시물 표지 · 그림을 누르면 크게 보입니다",
+          "items": [
+            {
+              "label": "주간 소식",
+              "text": "「이번 주 알아둘 것.zip」 Vol.01 · 5시즌 2주 차 변경점",
+              "image": {
+                "src": "assets/projects/ocm-book/p003.webp",
+                "alt": "카드뉴스 표지 「5시즌 2주 차, 달라진 것 이것만 기억하세요!」",
+                "width": 600,
+                "height": 750
+              }
+            },
+            {
+              "label": "입문 가이드",
+              "text": "「시작 전에 딱 이것만」 Vol.03 · 영웅 고르는 법",
+              "image": {
+                "src": "assets/projects/ocm-book/p029.webp",
+                "alt": "카드뉴스 표지 「오버워치 처음인데, 영웅은 어떻게 고르나요?」",
+                "width": 600,
+                "height": 750
+              }
+            },
+            {
+              "label": "장인大백과사전",
+              "text": "크리에이터 한 명을 옛 책 형식으로 소개 · 겐지 장인 신속 편",
+              "image": {
+                "src": "assets/projects/ocm-book/p223.webp",
+                "alt": "카드뉴스 표지 「그 시절, 바람과 함께 사라진 겐지 장인 신속」",
+                "width": 600,
+                "height": 750
+              }
+            },
+            {
+              "label": "저장형 정보",
+              "text": "워크샵 코드 6개 · 전체 31개는 댓글을 남기면 DM으로",
+              "image": {
+                "src": "assets/projects/ocm-book/p129.webp",
+                "alt": "카드뉴스 표지 「저장해 두고 쓰는 워크샵 코드 6개」",
+                "width": 600,
+                "height": 750
+              }
+            },
+            {
+              "label": "프사 시리즈 마지막 장",
+              "text": "「마음에 드는 프사, 댓글 하나면 DM으로」 · 자동 DM으로 원본 전달",
+              "image": {
+                "src": "assets/projects/ocm-book/p076.webp",
+                "alt": "메이플 스타일 프사 시리즈 마지막 장: 마음에 드는 프사, 댓글 하나면 DM으로. 정사각형 원본 17장을 보내 드려요",
+                "width": 600,
+                "height": 750
+              }
+            },
+            {
+              "label": "참가자 모집",
+              "text": "OCM 시즌3 크리에이터 모집 · 신청 11.16~11.27",
+              "image": {
+                "src": "assets/projects/ocm-book/p177.webp",
+                "alt": "OCM 시즌3 참가자 모집 포스터: 크리에이터를 모집합니다, 신청 11.16~11.27",
+                "width": 600,
+                "height": 750
+              }
+            },
+            {
+              "label": "참가 크리에이터 확정",
+              "text": "팀장 6명 · 돌격 · 공격 · 지원 명단 공개",
+              "image": {
+                "src": "assets/projects/ocm-book/p289.webp",
+                "alt": "OCM 시즌3 참가 크리에이터 확정: 팀장 6명",
+                "width": 600,
+                "height": 750
+              }
+            },
+            {
+              "label": "협찬 이벤트",
+              "text": "OBSBOT 협찬 스토리 응원 이벤트 · 12.13 드래프트 방송~12.20",
+              "image": {
+                "src": "assets/projects/ocm-book/p301.webp",
+                "alt": "OBSBOT 협찬 스토리 응원 이벤트 안내: OBSBOT Tiny 3 Lite 1명",
+                "width": 600,
+                "height": 750
+              }
+            },
+            {
+              "label": "중계 안내",
+              "text": "경매 드래프트 12.13(일) 18:00 · 치지직 · 유튜브",
+              "image": {
+                "src": "assets/projects/ocm-book/p304.webp",
+                "alt": "OCM 시즌3 중계 안내: 12.13 18:00 경매 드래프트, 네이버 치지직과 유튜브",
+                "width": 600,
+                "height": 750
+              }
+            }
+          ]
+        }
       ],
       "charts": [
         {

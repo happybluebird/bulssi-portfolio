@@ -106,6 +106,7 @@
     append(copy, [
       el('div', { class: 'about-copy-body' }, [
         text(SITE.role) && el('p', { class: 'about-role' }, SITE.role),
+        text(SITE.tagline) && el('p', { class: 'about-tagline' }, SITE.tagline),
         paras(about.paragraphs).map(function (t) { return el('p', { class: 'about-text' }, t); })
       ]),
       el('div', { class: 'about-ctas' }, [

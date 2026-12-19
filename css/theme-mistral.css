@@ -28,6 +28,8 @@ html.theme-mistral .portfolio { background: #fff; }
 /* 머리말: 밝은 구간에서는 흰 바탕 */
 html.theme-mistral.is-light .site-header,
 html.theme-mistral .is-light .site-header { --h-bg: rgba(255, 255, 255, .94); background: linear-gradient(to bottom, var(--h-bg) 72%, rgba(255, 255, 255, 0)); }
+/* 남색 자기소개 위에서는 흰 바탕을 쓰지 않음 (위 is-light 규칙보다 먼저 적용되게) */
+html.theme-mistral.on-dark .site-header { --h-bg: rgba(1, 5, 20, .9); background: linear-gradient(to bottom, var(--h-bg) 72%, rgba(1, 5, 20, 0)); }
 html.theme-mistral.hdr-split .site-header {
   background: linear-gradient(to bottom, rgba(1, 5, 20, .96) 0, rgba(1, 5, 20, .96) var(--hdr-split), rgba(255, 255, 255, .94) var(--hdr-split), rgba(255, 255, 255, .94) 72%, rgba(255, 255, 255, 0));
 }

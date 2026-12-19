@@ -506,6 +506,15 @@ html.hdr-split .site-header {
   letter-spacing: .06em;
   color: #E9A066;
 }
+.about-tagline {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  color: var(--night-text);
+  word-break: keep-all;
+}
 .about-text {
   margin: 0;
   font-size: var(--about-fs, clamp(17px, 1.4vw, 20px));

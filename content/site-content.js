@@ -4,7 +4,8 @@
 window.BULSSI_SITE = {
   "contentStatus": "proposed_copy_for_review",
   "name": "김시언",
-  "role": "프로덕트 마케터 · 서비스 기획자",
+  "role": "콘텐츠 마케터 · 서비스 기획자",
+  "tagline": "작은 호기심에서 시작해, 숫자로 확인될 때까지 만듭니다.",
   "headline": "작은 호기심을, 사람에게 닿는 기획으로.",
   "keyword": "불씨",
   "definition": "호기심으로 가능성을 찾고, 긍정적인 말로 사람들과 함께 시작합니다.",
@@ -157,7 +158,7 @@ window.BULSSI_SITE = {
       { "group": "AI", "items": ["ChatGPT · Codex", "Claude · Claude Code", "Gemini · Stitch"] },
       { "group": "디자인 · 영상", "items": ["Adobe Illustrator", "Adobe Photoshop", "Adobe Premiere Pro"] },
       { "group": "개발 · 데이터", "items": ["Python", "Microsoft Azure"] },
-      { "group": "마케팅", "items": ["Google Ads"] }
+      { "group": "마케팅", "items": ["Google Ads (지표 확인)"] }
     ]
   },
   "filters": [
@@ -178,14 +179,15 @@ window.BULSSI_SITE = {
     "blocks": [
       { "label": "01 · 맡을 역할", "text": "만들기 전에 수요를 재고, 올린 뒤에 다시 잽니다. OCM에서는 치지직 시청자 수를 5일간 모아 목표를 다시 세웠고, 인스타그램 팔로워 목표 200명을 727명으로 넘겼습니다. 입사하면 숏폼과 상세페이지 초안을 같은 순서로 만들고, 게시 후 7 · 14 · 30일 성과까지 확인하겠습니다." },
       { "label": "02 · 회사에 줄 영향", "text": "아웃백에서는 메뉴 가격을 그대로 두고 직원이 메뉴를 권하는 방식만 바꿔 객단가를 37,000원에서 43,000원으로 올렸습니다(2024.05~07). 콘텐츠에서도 제품은 그대로 두고 보여 주는 장면과 문장을 바꿔 매출을 움직이겠습니다. OCM에서 카드뉴스 제작 7단계 중 4단계를 자동화했듯, 팀의 반복 작업을 줄여 기획과 검수에 쓸 시간을 늘리겠습니다." },
-      { "label": "03 · 회사에서의 성장", "text": "아직 유료 광고를 집행해 본 적은 없습니다. 입사하면 회사의 광고 지표로 제 소재를 고치는 일부터 배우고, 첫 3개월 안에 제가 기획한 숏폼을 광고로 내보내겠습니다. 그다음에는 채널 하나의 콘텐츠를 기획부터 성과 보고까지 맡는 마케터가 되겠습니다." }
+      { "label": "03 · 회사에서의 성장", "text": "Google Ads는 지표를 확인하는 데만 썼고, 유료 광고를 직접 집행해 본 적은 없습니다. 입사하면 회사의 광고 지표로 제 소재를 고치는 일부터 배우고, 첫 3개월 안에 제가 기획한 숏폼을 광고로 내보내겠습니다. 그다음에는 채널 하나의 콘텐츠를 기획부터 성과 보고까지 맡는 마케터가 되겠습니다." }
     ],
     "closing": "봐주셔서 감사합니다."
   },
   "contact": {
     "email": "ksu4718@gmail.com",
     "links": [
-
+      { "label": "GitHub · happybluebird", "url": "https://github.com/happybluebird" },
+      { "label": "Instagram · @ocm.magazine (OCM 운영 계정)", "url": "https://www.instagram.com/ocm.magazine/" }
     ]
   },
   "note": "자기소개 세 문단은 초안: 김시언_포트폴리오_카카오뱅크.pdf(2026.10)의 문장·사실과 이전 제안 문구를 엮음(2026-11-04). 자기소개 사진 1~4번은 사용자 제공(2026-11-04). 연락처·실패 기록은 같은 PDF에서 옮김. 2026-11-06 자기소개·묶음 설명을 수식어 없이 수치·사실로 다시 씀, 역할의 팀 규모 괄호 표현 삭제.",

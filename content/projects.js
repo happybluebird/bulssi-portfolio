@@ -422,11 +422,10 @@ window.BULSSI_PROJECTS = {
     {
       "id": "ocm",
       "name": "OCM",
-      "desc": "공식 인스타그램 팔로워 727명(목표 200명), 치지직 시청자 수를 5일간 모아 KPI를 점유율로 재설계",
+      "desc": "인스타그램 운영과 디자인·영상·데이터 분석을 맡았습니다. 광고비 0원으로 대회 종료일까지 팔로워가 최대 800명이 됐습니다.",
       "tags": "오버워치 크리에이터 매거진 인스타그램 카드뉴스 릴스 KPI",
       "problem": [
-        "OCM 시즌3(오버워치 크리에이터 대회). 2020년 시즌1·2 생방송 평균 시청자는 216명 → 176명이었고, 시즌3 목표는 300명이었습니다.",
-        "2020년 시즌2 이후 멈춘 대회라 알릴 채널이 없었습니다. SNS 홍보·마케팅과 데이터를 맡아 공식 인스타그램을 열고 운영해야 했습니다(제안서상 팔로워 목표 200명)."
+        "6년 만에 돌아온 대회를 알리기 위해 공식 인스타그램을 0명부터 운영했습니다."
       ],
       "approach": [
         {
@@ -452,24 +451,18 @@ window.BULSSI_PROJECTS = {
         {
           "label": "공유.zip 정보 정리 시리즈",
           "text": "Meta CSV로 시리즈별 성과를 비교하고, 같은 형식을 이어서 게시(2026.10.15~11.19)"
-        },
-        {
-          "label": "협찬 제안서",
-          "text": "A4 18쪽 작성에 참여. 크리에이터의 기존 스폰서와 겹치지 않게 배너 위치를 조율하고, 게임사 2곳(10/20) → 게이밍 기어(10/26~) → 푸드(11/2~) 순서로 발송. 조위(ZOWIE) · OBSBOT · Clove가 협찬"
         }
       ],
       "evidence": null,
       "categories": [
         "마케팅"
       ],
-      "role": "SNS 홍보·마케팅 · 데이터",
+      "role": "SNS 운영·디자인·영상·분석 100%, 콘텐츠 기획 90% (운영진 4명)",
       "period": "2026 시즌3",
       "outcome": [
-        "조회 518,220회 · 도달 315,202 · 공유 20,319회 · 저장 4,894회 · 게시물 53개(2026.10.15~12.11, 12.12 내보내기).",
-        "협찬 제안서(A4 18쪽)를 게임사 · 게이밍 기어 · 푸드 순서로 보내 조위(ZOWIE) · OBSBOT · Clove의 협찬을 받았습니다.",
-        "메이플 스타일 프사 4편: 조회 185,998회 · 공유 12,016회.",
-        "11.29 비교 뒤 공유형 콘텐츠 비중을 늘렸습니다.",
-        "가장 많이 본 게시물은 「OCM 시즌3 팀원 크리에이터 30인 확정」(12.06, 조회 94,013회)입니다."
+        "12월 24일 결산에서 게시물 59개의 조회는 626,008회, 공유는 21,419회였습니다.",
+        "메이플 스타일 프로필 사진과 워크샵·스티커 자료 8편이 전체 공유의 85.1%를 차지했습니다.",
+        "조회가 가장 많았던 팀원 공개 글은 96,931회 조회됐고, 팔로우는 프로필 사진 시리즈 4편에서 530건이 발생했습니다."
       ],
       "link": "https://www.instagram.com/ocm.magazine/",
       "image": {
@@ -482,7 +475,7 @@ window.BULSSI_PROJECTS = {
         "showInDetail": false
       },
       "contentStatus": "from_portfolio_2026_10",
-      "displayProblem": "공식 인스타그램 팔로워 727명(목표 200명), 치지직 시청자 수를 5일간 모아 KPI를 점유율로 재설계",
+      "displayProblem": "인스타그램 운영과 디자인·영상·데이터 분석을 맡았습니다. 광고비 0원으로 대회 종료일까지 팔로워가 최대 800명이 됐습니다.",
       "judgmentEvidence": [
         "요일 · 시간대마다 시청자 차이가 커서, 목표를 평균 시청자 수(S2 대비 +70%인 300명)에서 카테고리 점유율로 바꿨습니다: 드래프트(12/13 18시) 60%, 본대회(12/19~20 14시) 50%."
       ],
@@ -536,45 +529,32 @@ window.BULSSI_PROJECTS = {
           "width": 800,
           "height": 1000,
           "caption": "정보 카드뉴스 · 피방 첫판 렉, PC 사양 탓일까요?"
-        },
-        {
-          "src": "assets/projects/ocm-proposal-2.jpg",
-          "alt": "협찬 제안서 본문: 대회 개요와 한눈에 보는 제안",
-          "width": 777,
-          "height": 1100,
-          "caption": "협찬 제안서(A4 18쪽 중 2쪽, 회사명 가림)"
-        },
-        {
-          "src": "assets/projects/ocm-proposal-3.jpg",
-          "alt": "협찬 제안서 본문: 성과 측정과 보고",
-          "width": 777,
-          "height": 1100
         }
       ],
       "sourceNote": "김시언_포트폴리오_카카오뱅크.pdf (2026.10) · 노션 경험 재료·업무 기록 정리(2026.12.04) · 뤼튼 Brand Marketer 포트폴리오 PDF(2026.11.30 제출본)",
       "metrics": [
         {
-          "value": "727명",
-          "label": "팔로워",
-          "note": "목표 200명 · 12.12"
+          "value": "800명",
+          "label": "최대 팔로워",
+          "note": "12월 20일까지"
         },
         {
-          "value": "518,220회",
+          "value": "626,008회",
           "label": "조회",
-          "note": "게시물 53개 · 10.15~12.11"
+          "note": "게시물 59개"
         },
         {
-          "value": "20,319회",
+          "value": "21,419회",
           "label": "공유",
-          "note": "10.15~12.11"
+          "note": "게시물 59개"
         },
         {
-          "value": "83.5%",
-          "label": "자동 DM 링크 클릭",
-          "note": "프사 시리즈 3,365건 중"
+          "value": "5,104회",
+          "label": "저장",
+          "note": "게시물 59개"
         }
       ],
-      "metricsNote": "Meta Business Suite CSV 2026.12.12 10:12 내보내기 · 팔로워는 같은 시각 프로필 · Littly DM 기록",
+      "metricsNote": "2026.12.24 게시물 결산 기준입니다. 아래 12월 12일 자료는 운영 중간 기록입니다.",
       "linkLabel": "@ocm.magazine",
       "cover": {
         "type": "book",
@@ -1079,17 +1059,6 @@ window.BULSSI_PROJECTS = {
             "hi": true
           },
           "note": "치지직 오버워치 카테고리 · 2026.9.11"
-        },
-        {
-          "section": "result",
-          "type": "goal",
-          "title": "팔로워 727명, 목표 200명의 3.6배",
-          "label": "팔로워",
-          "value": 727,
-          "display": "727명",
-          "goal": 200,
-          "goalLabel": "목표 200명",
-          "note": "인스타그램 @ocm.magazine · 2026.12.12"
         },
         {
           "section": "result",
@@ -1974,10 +1943,11 @@ window.BULSSI_PROJECTS = {
         }
       ],
       "outcome": [
+        "12월 13일 방송에 사용했습니다. 12월 27일 확인한 30일 통계는 순 방문자 59명, 페이지 조회 240회입니다.",
         "자동 테스트로 동시 입찰, 공개 전 입찰액 보호, 동률, 권한 없는 요청을 검사했고, 진행자 시작 요청을 동시에 보내도 한 건만 처리되는 것을 확인했습니다.",
         "직접 화면을 쓰며 찾은 음성 연결 오류 · 입찰 영역 잘림 · 방송 화면의 작은 글씨를 고쳤습니다."
       ],
-      "role": "기획 · 규칙 설계 · 화면 설계 · 검수",
+      "role": "기획 100% · 개발 80% (AI와 구현 및 검증)",
       "period": "2026.09 – 11 (Studio 10.4 ~ 11.4)",
       "link": "https://ocm-draft-studio.happychovy.chatgpt.site/",
       "image": null,
@@ -2616,7 +2586,7 @@ window.BULSSI_PROJECTS = {
         "React Native(Expo) 앱으로 체크리스트 · 등기부등본 해석기 · 꽉꽉봇을 만들었습니다.",
         "MS AI School 9기 2차 팀 프로젝트 6팀 중 1위."
       ],
-      "role": "UI 디자인 · 리서치 · 발표",
+      "role": "UX/UI · 기획 · 데이터 전처리 · STT/TTS 모델링",
       "period": "2026.04.13 ~ 04.26",
       "link": "https://github.com/happybluebird/Microsoft-Ai-School-2nd-project-isa-isangmu",
       "linkLabel": "GitHub 저장소",
@@ -2756,7 +2726,7 @@ window.BULSSI_PROJECTS = {
         }
       ],
       "metricsNote": "팀 결과 · GitHub README 기준",
-      "role": "UI · 데이터 전처리",
+      "role": "프론트엔드 · 백엔드 · Azure Document Intelligence 문서 처리",
       "period": "2026.05.20 ~ 06.25",
       "link": "https://github.com/happybluebird/Mindpalace_Microsoft9ai_Thirdprj-",
       "linkLabel": "GitHub 저장소",
